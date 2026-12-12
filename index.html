@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Fondo del Salón</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fondo Salón">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#4A55E8">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234A55E8'/%3E%3Cstop offset='1' stop-color='%23A855F7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234A55E8'/%3E%3Cstop offset='1' stop-color='%23A855F7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold'%3E$%3C/text%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800;900&display=swap');
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: #EEF1F9;
+  font-family: 'League Spartan', sans-serif;
+  color: #22283B;
+}
+
+.fs-app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #EEF1F9;
+  padding-bottom: 84px;
+  position: relative;
+}
+
+/* ---------- Header ---------- */
+.fs-header {
+  background: linear-gradient(135deg, #4A55E8 0%, #7B5CF0 55%, #B45CF0 100%);
+  padding: calc(20px + env(safe-area-inset-top)) 18px 22px;
+  border-radius: 0 0 28px 28px;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(74,85,232,0.25);
+}
+.fs-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.fs-app-title {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.15;
+}
+.fs-app-sub {
+  font-size: 12px;
+  opacity: 0.82;
+  margin-top: 2px;
+}
+.fs-icon-btn {
+  background: rgba(255,255,255,0.22);
+  border: none;
+  color: #fff;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.fs-icon-btn:active { background: rgba(255,255,255,0.35); }
+
+.fs-balance-label { font-size: 12px; opacity: 0.82; }
+.fs-balance-value {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  margin: 2px 0 14px;
+}
+.fs-split {
+  display: flex;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.14);
+}
+.fs-split-item {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+.fs-split-item.gastos { background: rgba(240,80,110,0.85); border-radius: 14px 0 0 14px; }
+.fs-split-item.ingresos { background: rgba(34,181,115,0.85); border-radius: 0 14px 14px 0; }
+.fs-split-item strong { display: block; font-size: 16px; margin-top: 2px; font-weight: 700; }
+
+/* ---------- Content ---------- */
+.fs-content { padding: 18px 16px 8px; }
+
+.fs-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(30,40,80,0.06);
+}
+.fs-card-title {
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+/* Donut */
+.fs-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 0 4px;
+}
+.fs-donut {
+  width: 108px; height: 108px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.fs-donut::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  background: #fff;
+  border-radius: 50%;
+}
+.fs-donut-center { position: relative; text-align: center; z-index: 1; }
+.fs-donut-center .n { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 17px; display: block; }
+.fs-donut-center .l { font-size: 10px; color: #8A8FA3; }
+.fs-donut-legend { flex: 1; }
+.fs-legend-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin-bottom: 8px; color: #4B5170; }
+.fs-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.fs-legend-row strong { margin-left: auto; color: #22283B; }
+
+/* Stat rows (fondo mensual / papeleria) */
+.fs-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #F0F1F7;
+}
+.fs-stat-row:last-child { border-bottom: none; }
+.fs-crayon {
+  width: 42px; height: 42px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+.fs-stat-text { flex: 1; min-width: 0; }
+.fs-stat-label { font-size: 12.5px; color: #8A8FA3; }
+.fs-stat-value { font-weight: 700; font-size: 15.5px; }
+.fs-stat-bar {
+  height: 6px;
+  border-radius: 4px;
+  background: #F0F1F7;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.fs-stat-bar-fill { height: 100%; border-radius: 4px; }
+.fs-stat-breakdown {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #6B7089;
+}
+.fs-stat-breakdown b { font-weight: 700; }
+
+/* Mini bar chart */
+.fs-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 110px;
+  padding: 6px 2px 0;
+}
+.fs-chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.fs-chart-bars { display: flex; align-items: flex-end; gap: 3px; height: 100%; }
+.fs-chart-bar { width: 14px; border-radius: 5px 5px 2px 2px; min-height: 3px; }
+.fs-chart-bar.income { background: linear-gradient(180deg,#34D399,#22B573); }
+.fs-chart-bar.expense { background: linear-gradient(180deg,#FB7185,#F0506E); }
+.fs-chart-label { font-size: 10px; color: #8A8FA3; margin-top: 6px; text-align: center; text-transform: capitalize; }
+.fs-chart-legend { display: flex; gap: 16px; font-size: 11.5px; color: #8A8FA3; margin-top: 12px; justify-content: center; }
+.fs-chart-legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* Settings row */
+.fs-settings-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+.fs-settings-row label { font-size: 13.5px; color: #4B5170; font-weight: 500; }
+.fs-settings-row input {
+  width: 84px; text-align: right;
+  border: 1.5px solid #EDEEF5; border-radius: 10px;
+  padding: 7px 10px; font-size: 14px; font-weight: 600;
+  font-family: 'League Spartan', sans-serif; color: #22283B;
+}
+.fs-export-full {
+  width: 100%;
+  background: linear-gradient(135deg,#4A55E8,#8B5CF6);
+  color: #fff; border: none; border-radius: 12px;
+  padding: 12px; font-size: 14px; font-weight: 700;
+  cursor: pointer; margin-top: 6px;
+}
+
+/* Month nav pill */
+.fs-month-nav {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  background: #F5F6FB; border-radius: 12px; padding: 8px 10px; margin-bottom: 14px;
+}
+.fs-month-nav button {
+  border: none; background: #fff; width: 28px; height: 28px; border-radius: 8px;
+  font-size: 15px; cursor: pointer; color: #4A55E8; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.fs-month-label { font-weight: 700; font-size: 13.5px; text-transform: capitalize; min-width: 110px; text-align: center; }
+
+/* Person / expense list rows */
+.fs-list-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 0; border-bottom: 1px solid #F0F1F7;
+}
+.fs-list-row:last-child { border-bottom: none; }
+.fs-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 14px; color: #fff; flex-shrink: 0;
+}
+.fs-row-main { flex: 1; min-width: 0; }
+.fs-row-name {
+  background: none; border: none; padding: 0; font: inherit; font-weight: 600;
+  font-size: 13.8px; color: #22283B; text-align: left; cursor: pointer; width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fs-row-sub { font-size: 11.5px; color: #8A8FA3; margin-top: 1px; }
+.fs-row-amt {
+  width: 64px; text-align: right; border: 1.5px solid #EDEEF5; border-radius: 9px;
+  padding: 6px 8px; font-size: 13px; font-family: 'League Spartan', sans-serif; font-weight: 600; color: #22283B;
+}
+.fs-row-amt:disabled { color: #C3C6D6; background: #FAFAFC; }
+.fs-toggle {
+  width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid #E2E4F0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; color: #fff; cursor: pointer; flex-shrink: 0;
+  background: #fff;
+}
+.fs-toggle.paid { border-color: transparent; }
+.fs-del-x { background: none; border: none; color: #F0506E; font-size: 15px; opacity: 0.55; cursor: pointer; flex-shrink: 0; }
+.fs-del-x:active { opacity: 1; }
+.fs-edit-btn { background: none; border: none; font-size: 14px; opacity: 0.6; cursor: pointer; flex-shrink: 0; padding: 0 2px; }
+.fs-edit-input { width: 100%; box-sizing: border-box; border: 1.5px solid #EDEEF5; border-radius: 10px; padding: 11px 12px; font-size: 15px; font-family: 'League Spartan', sans-serif; }
+.fs-modal-delete { width: 100%; margin-top: 10px; background: #FDECEF; color: #F0506E; border: none; border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+.fs-add-form {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+  padding-top: 14px; border-top: 1px dashed #E2E4F0;
+}
+.fs-add-form input, .fs-add-form select {
+  border: 1.5px solid #EDEEF5; border-radius: 10px; padding: 9px 11px;
+  font-size: 13px; font-family: 'League Spartan', sans-serif; background: #fff;
+}
+.fs-add-form input[type=text] { flex: 1; min-width: 100px; }
+.fs-add-btn {
+  background: linear-gradient(135deg,#4A55E8,#8B5CF6); color: #fff; border: none;
+  border-radius: 10px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer; width: 100%;
+}
+
+.fs-cat-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px; font-size: 10.5px; font-weight: 700;
+}
+.fs-fund-pill {
+  display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 10.5px; font-weight: 700;
+}
+.fs-fund-pill.monthly { background: #DCEEFD; color: #1D6FBF; }
+.fs-fund-pill.papeleria { background: #EDE4FD; color: #6B3FC9; }
+.fs-fund-pill.posada { background: #FFE9D2; color: #B85F0A; }
+
+.fs-empty-msg { color: #8A8FA3; font-size: 13px; text-align: center; padding: 18px 4px; }
+
+.fs-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.fs-filter-bar input[type=text] {
+  flex: 1; min-width: 120px; border: 1.5px solid #EDEEF5; border-radius: 10px;
+  padding: 8px 11px; font-size: 13px; font-family: 'League Spartan', sans-serif;
+  background: #fff; color: #22283B;
+}
+.fs-filter-bar select {
+  border: 1.5px solid #EDEEF5; border-radius: 10px; padding: 8px 10px;
+  font-size: 12.5px; font-family: 'League Spartan', sans-serif; background: #fff; color: #22283B;
+}
+.fs-filter-summary { font-size: 12px; color: #8A8FA3; margin-bottom: 10px; }
+
+.fs-progress-summary { font-size: 12.5px; color: #8A8FA3; margin-bottom: 12px; }
+.fs-progress-summary strong { color: #22283B; }
+
+/* Bottom nav */
+.fs-bottomnav {
+  position: fixed;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: #fff;
+  display: flex;
+  box-shadow: 0 -4px 20px rgba(30,40,80,0.10);
+  border-radius: 22px 22px 0 0;
+  padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
+  z-index: 500;
+}
+.fs-nav-btn {
+  flex: 1; background: none; border: none; display: flex; flex-direction: column;
+  align-items: center; gap: 3px; padding: 4px 2px; cursor: pointer; color: #B0B4C8;
+  font-family: 'League Spartan', sans-serif;
+}
+.fs-nav-btn .ic { font-size: 19px; }
+.fs-nav-btn .lb { font-size: 10px; font-weight: 600; }
+.fs-nav-btn.active { color: #4A55E8; }
+
+/* Modal */
+.fs-modal-overlay {
+  position: fixed; inset: 0; background: rgba(34,40,80,0.5);
+  display: flex; align-items: flex-end; justify-content: center; z-index: 1000;
+}
+.fs-modal {
+  background: #fff; width: 100%; max-width: 480px; border-radius: 22px 22px 0 0;
+  padding: 20px 20px 30px; max-height: 82vh; overflow-y: auto;
+}
+.fs-modal-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.fs-modal-title { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 18px; }
+.fs-modal-sub { font-size: 12.5px; color: #8A8FA3; margin-top: 2px; }
+.fs-modal-close { background: #F0F1F7; border: none; border-radius: 50%; width: 30px; height: 30px; font-size: 15px; cursor: pointer; }
+.fs-hist-section-label { font-size: 12px; font-weight: 700; color: #8A8FA3; text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 6px; }
+.fs-hist-row { display: flex; justify-content: space-between; padding: 8px 2px; border-bottom: 1px solid #F0F1F7; font-size: 13.5px; }
+.fs-hist-total { display: flex; justify-content: space-between; font-weight: 700; padding: 12px 2px 0; margin-top: 6px; border-top: 2px solid #F0F1F7; font-family: 'League Spartan', sans-serif; font-size: 16px; }
+
+.fs-footnote { font-size: 10.5px; color: #A9ADC2; text-align: center; margin-top: 6px; }
+
+.fs-thumb {
+  border-radius: 14px;
+  cursor: pointer;
+  border: none;
+}
+.fs-photo-label {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4B5170;
+  margin-top: 2px;
+}
+.fs-add-form input[type=file] {
+  width: 100%;
+  font-size: 12px;
+  padding: 8px 6px;
+  background: #F8F9FD;
+}
+.fs-photo-status {
+  width: 100%;
+  font-size: 12.5px;
+  color: #8A8FA3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fs-photo-status.ok { color: #22B573; font-weight: 600; }
+.fs-photo-preview {
+  height: 34px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.fs-photo-remove {
+  background: none;
+  border: none;
+  color: #F0506E;
+  font-size: 11.5px;
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: 'League Spartan', sans-serif;
+}
+.fs-photo-overlay {
+  position: fixed; inset: 0; background: rgba(10,12,30,0.9);
+  display: flex; align-items: center; justify-content: center; z-index: 1100;
+  padding: 24px;
+}
+.fs-photo-overlay img {
+  max-width: 100%; max-height: 80vh; border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+.fs-photo-close {
+  position: absolute; top: calc(20px + env(safe-area-inset-top)); right: 20px;
+  background: rgba(255,255,255,0.15); color: #fff; border: none;
+  width: 38px; height: 38px; border-radius: 50%; font-size: 18px; cursor: pointer;
+}
+
+.fs-loading { text-align: center; padding: 80px 20px; color: #8A8FA3; font-size: 14px; }
+
+.fs-role-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(255,255,255,0.22);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.fs-gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4A55E8 0%, #7B5CF0 55%, #B45CF0 100%);
+  padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+}
+.fs-gate-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 32px 24px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+.fs-gate-icon { font-size: 40px; margin-bottom: 8px; }
+.fs-gate-title { font-weight: 800; font-size: 21px; color: #22283B; }
+.fs-gate-sub { font-size: 13px; color: #8A8FA3; margin: 6px 0 24px; }
+.fs-gate-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  border: 1.5px solid #EDEEF5;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.fs-gate-btn .ic { font-size: 24px; }
+.fs-gate-btn strong { font-size: 14px; color: #22283B; }
+.fs-gate-btn .sub { font-size: 11.5px; color: #8A8FA3; font-weight: 400; }
+.fs-gate-btn.admin:active, .fs-gate-btn.user:active { background: #F5F6FB; }
+.fs-gate-pass-form { text-align: left; }
+.fs-gate-label { font-size: 12.5px; font-weight: 600; color: #4B5170; display: block; margin-bottom: 6px; }
+.fs-gate-pass-form input {
+  width: 100%;
+  border: 1.5px solid #EDEEF5;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  margin-bottom: 10px;
+  font-family: 'League Spartan', sans-serif;
+}
+.fs-gate-error { color: #F0506E; font-size: 12.5px; margin-bottom: 10px; }
+.fs-gate-back {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #8A8FA3;
+  font-size: 13px;
+  margin-top: 8px;
+  cursor: pointer;
+  font-family: 'League Spartan', sans-serif;
+}
+
+/* ===== RECIBOS DE PAGO ===== */
+.rc-link { color: #4A55E8; font-weight: 700; cursor: pointer; }
+.rc-link.warn { color: #D9822B; }
+.rc-link.busy { color: #8A8FA3; cursor: default; }
+#receiptLayer { font-family: 'League Spartan', sans-serif; }
+.rc-overlay { position: fixed; inset: 0; background: rgba(20,24,50,.55); z-index: 900; display: flex; align-items: flex-end; justify-content: center; }
+.rc-panel { background: #fff; width: 100%; max-width: 560px; max-height: 92vh; border-radius: 20px 20px 0 0; display: flex; flex-direction: column; overflow: hidden; }
+.rc-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 10px; gap: 10px; }
+.rc-title { font-size: 18px; font-weight: 800; color: #22283B; }
+.rc-x { background: #F0F1F8; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 14px; cursor: pointer; color: #4A5068; }
+.rc-body { padding: 0 18px 12px; overflow-y: auto; flex: 1; }
+.rc-foot { padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid #EDEEF5; display: flex; gap: 8px; flex-wrap: wrap; }
+.rc-btn { border: none; border-radius: 12px; padding: 11px 14px; font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; background: #EEF0FD; color: #4A55E8; }
+.rc-btn.primary { background: linear-gradient(135deg,#4A55E8,#8B5CF6); color: #fff; flex: 1; }
+.rc-btn:disabled { opacity: .45; cursor: not-allowed; }
+.rc-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.rc-stat { background: #F5F6FC; border-radius: 12px; padding: 8px 12px; font-size: 12px; color: #6B7089; }
+.rc-stat b { display: block; font-size: 16px; color: #22283B; }
+.rc-warn { background: #FFF4E5; color: #9A5B0A; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; margin-bottom: 8px; }
+.rc-bar { display: flex; gap: 8px; margin: 10px 0; }
+.rc-bar input[type=text] { flex: 1; min-width: 0; border: 1.5px solid #EDEEF5; border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: inherit; }
+.rc-bar select { border: 1.5px solid #EDEEF5; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-family: inherit; background: #fff; }
+.rc-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F0F1F8; }
+.rc-row input[type=checkbox] { width: 20px; height: 20px; flex-shrink: 0; accent-color: #4A55E8; }
+.rc-row .ph { width: 20px; flex-shrink: 0; }
+.rc-row-main { flex: 1; min-width: 0; }
+.rc-row-name { font-weight: 700; font-size: 13.5px; color: #22283B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc-row-sub { font-size: 11.5px; color: #8A8FA3; margin-top: 2px; }
+.rc-amt { font-weight: 800; font-size: 13.5px; color: #22283B; }
+.rc-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 8px; margin-left: 4px; }
+.rc-badge.pending { background: #FFE9D2; color: #B85F0A; }
+.rc-badge.printed { background: #DDF5E8; color: #14804A; }
+.rc-badge.cancelled { background: #FDECEF; color: #C93A55; }
+.rc-eye { background: none; border: none; font-size: 17px; cursor: pointer; }
+.rc-empty { text-align: center; color: #8A8FA3; font-size: 13px; padding: 22px 4px; }
+#rcToast { position: fixed; left: 12px; right: 12px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 950; display: none; justify-content: center; }
+#rcToast .t { background: #22283B; color: #fff; border-radius: 12px; padding: 11px 16px; font-size: 13.5px; max-width: 520px; box-shadow: 0 6px 22px rgba(0,0,0,.25); }
+#rcToast .t.err { background: #B3263E; }
+#rcToast .t span { color: #B9C0FF; font-weight: 800; cursor: pointer; margin-left: 8px; text-decoration: underline; }
+
+/* vista previa */
+.rc-prev { position: fixed; inset: 0; z-index: 900; background: #7A7F99; display: flex; flex-direction: column; }
+.rc-prev-bar { background: #22283B; color: #fff; display: flex; align-items: center; gap: 8px; padding: 10px 12px calc(10px) 12px; padding-top: calc(10px + env(safe-area-inset-top)); }
+.rc-prev-bar .t { flex: 1; font-weight: 700; font-size: 14px; }
+.rc-prev-bar .rc-btn { padding: 8px 12px; }
+.rc-sheets { flex: 1; overflow: auto; padding: 12px 0 30px; }
+.rc-page-wrap { margin: 0 auto 14px; box-shadow: 0 3px 14px rgba(0,0,0,.35); background: #fff; }
+.rc-page { width: 8.5in; height: 11in; box-sizing: border-box; padding: .9cm 1cm 1cm; background: #fff; transform-origin: top left; position: relative; display: flex; flex-direction: column; gap: .4cm; overflow: hidden; }
+
+/* recibo */
+.rc-page, .rc-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+.rc-r { position: relative; height: 8.4cm; display: flex; gap: .35cm; font-family: 'League Spartan', Arial, sans-serif; color: #1F2A63; }
+.rc-r::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.22cm; border-bottom: 1px dashed #B9BEDA; }
+.rc-r:last-child::after { display: none; }
+.rc-stub { width: 6.3cm; flex-shrink: 0; }
+.rc-main { flex: 1; min-width: 0; }
+.rc-col { height: 100%; display: flex; flex-direction: column; }
+.rc-top { display: flex; align-items: stretch; justify-content: space-between; gap: .25cm; height: 1.05cm; margin-bottom: .22cm; }
+.rc-banner { background: #3E4DAE; color: #fff; font-weight: 800; letter-spacing: .3px; display: flex; align-items: center; justify-content: center; padding: 0 .5cm; font-size: 12.5pt; white-space: nowrap; }
+.rc-stub .rc-banner { font-size: 8.4pt; padding: 0 .22cm; }
+.rc-stub .rc-no { min-width: 0; padding: 0 .2cm; }
+.rc-stub .rc-top { gap: .15cm; }
+.rc-no { border: 1.2px solid #3E4DAE; display: flex; align-items: center; gap: .15cm; padding: 0 .3cm; font-weight: 800; font-size: 11pt; min-width: 2.6cm; }
+.rc-no small { font-size: 9pt; font-weight: 800; }
+.rc-no b { font-size: 13pt; color: #B3263E; letter-spacing: .5px; }
+.rc-box { flex: 1; border: 1.2px solid #3E4DAE; padding: .28cm .4cm .25cm; position: relative; display: flex; flex-direction: column; gap: .1cm; background-image: var(--rc-wm); background-size: 3.4cm 1.4cm; }
+.rc-ln { display: flex; align-items: flex-end; gap: .15cm; font-size: 8.6pt; min-height: .62cm; }
+.rc-ln .lb { white-space: nowrap; color: #2A3680; }
+.rc-ln .v { flex: 1; border-bottom: 1px dotted #6F78B8; padding: 0 .1cm; font-weight: 700; font-size: 9.6pt; color: #111A55; min-height: .5cm; line-height: .5cm; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rc-ln .v.sm { font-size: 8.4pt; }
+.rc-stub .rc-ln .v { white-space: normal; font-size: 7.8pt; line-height: .36cm; min-height: .5cm; max-height: .75cm; text-overflow: clip; }
+.rc-stub .rc-ln { font-size: 7.6pt; min-height: .55cm; }
+.rc-l1 .v { font-size: 8.4pt; }
+.rc-cap { font-size: 6.2pt; color: #4A55A8; margin-top: -.05cm; }
+.rc-words { border: 1.2px solid #3E4DAE; height: 1.05cm; padding: .08cm .2cm 0; font-size: 8.4pt; font-weight: 800; color: #111A55; background: repeating-linear-gradient(45deg,#E9ECF8 0 2px,#F7F8FD 2px 4px); display: flex; flex-direction: column; justify-content: center; }
+.rc-words small { font-size: 6.2pt; font-weight: 400; color: #4A55A8; }
+.rc-bot { display: flex; gap: .3cm; margin-top: auto; align-items: stretch; }
+.rc-sign { width: 6.1cm; height: 2.3cm; border: 1.2px solid #3E4DAE; position: relative; background: repeating-linear-gradient(45deg,#E9ECF8 0 2px,#F7F8FD 2px 4px); }
+.rc-sign img { position: absolute; left: .2cm; right: .2cm; top: .08cm; height: 1.7cm; width: calc(100% - .4cm); object-fit: contain; }
+.rc-sign small { position: absolute; left: .15cm; bottom: .08cm; font-size: 6.4pt; font-weight: 800; color: #2A3680; }
+.rc-bueno { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: .12cm; }
+.rc-bueno .t { font-weight: 800; font-size: 10pt; text-align: center; color: #1F2A63; }
+.rc-pay { display: flex; gap: .3cm; align-items: flex-end; }
+.rc-chk { font-size: 6.6pt; display: flex; flex-direction: column; gap: .1cm; }
+.rc-chk i { display: inline-block; width: .3cm; height: .3cm; border: 1px solid #3E4DAE; margin-right: .1cm; vertical-align: middle; }
+.rc-amtbox { flex: 1; border: 1.2px solid #3E4DAE; height: .95cm; display: flex; align-items: center; padding: 0 .2cm; font-weight: 800; font-size: 12pt; color: #111A55; gap: .2cm; background: repeating-linear-gradient(45deg,#E9ECF8 0 2px,#F7F8FD 2px 4px); }
+.rc-stub .rc-bueno { margin-top: auto; }
+.rc-stub .rc-amtbox { font-size: 10.5pt; height: .85cm; }
+.rc-reprint { position: absolute; right: .1cm; top: -.02cm; font-size: 6.5pt; font-weight: 800; color: #B3263E; border: 1px solid #B3263E; padding: 0 .15cm; border-radius: 3px; background: #fff; }
+.rc-cancel { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 48pt; font-weight: 900; color: rgba(179,38,62,.35); transform: rotate(-12deg); pointer-events: none; letter-spacing: 4px; border: 4px solid rgba(179,38,62,.25); margin: 1cm 2cm; }
+.rc-foot-note { position: absolute; left: 1cm; right: 1cm; bottom: .35cm; text-align: center; font-size: 6.5pt; color: #8A8FA3; }
+
+@media print {
+  @page { size: letter portrait; margin: 0; }
+  html, body { background: #fff !important; }
+  body.rc-has-preview #fsRoot { display: none !important; }
+  body.rc-has-preview #rcToast { display: none !important; }
+  .rc-prev { position: static !important; background: #fff !important; display: block !important; }
+  .rc-prev-bar { display: none !important; }
+  .rc-sheets { overflow: visible !important; padding: 0 !important; }
+  .rc-page-wrap { box-shadow: none !important; margin: 0 !important; width: auto !important; height: auto !important; page-break-after: always; break-after: page; }
+  .rc-page-wrap:last-child { page-break-after: auto; break-after: auto; }
+  .rc-page { transform: none !important; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="fsRoot">
+  <div class="fs-loading">Abriendo el cuaderno de cuentas…</div>
+</div>
+
+<script>
+window.addEventListener('error', function(e) {
+  var el = document.getElementById('fsRoot');
+  if (el) {
+    el.innerHTML = '<div style="padding:24px; font-family:monospace; font-size:13px; color:#900; background:#fee; border:2px solid #c00; margin:16px; border-radius:10px; white-space:pre-wrap;">' +
+      '⚠️ Error en la app:\n\n' + (e.message || 'desconocido') + '\n\nLínea: ' + (e.lineno || '?') + '\n\nManda una captura de esta pantalla.' +
+      '</div>';
+  }
+});
+(function() {
+  const STORAGE_KEY = 'fondo-salon-datos';
+  const root = document.getElementById('fsRoot');
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+  let data = {
+    monthlyFee: 100,
+    students: [
+      { id: 's01', name: 'Aguirre Sánchez Osiel' },
+      { id: 's02', name: 'Ávila Martínez Alison Monserrat' },
+      { id: 's03', name: 'Carrillo Lobato Darío Leonardo' },
+      { id: 's04', name: 'Carrillo Ramos Lecxa' },
+      { id: 's05', name: 'Delgado Ramos Regina' },
+      { id: 's06', name: 'Dozal Vargas Aarón Antonio' },
+      { id: 's07', name: 'Galván Rivera Ivanna Alejandría' },
+      { id: 's08', name: 'Gaytán Molina Madison' },
+      { id: 's09', name: 'Guereca Gómez Josue Darell' },
+      { id: 's10', name: 'Guerrero Bojorge Itzuri Elizabeth' },
+      { id: 's11', name: 'Gutiérrez López Lissandro Aleksey' },
+      { id: 's12', name: 'Gómez Herrera Ilán Aldair' },
+      { id: 's13', name: 'Hernández Gómez Narda Nahomy' },
+      { id: 's14', name: 'Hernández Ponce Miranda Kristal' },
+      { id: 's15', name: 'Igno García Corina Dayleza' },
+      { id: 's16', name: 'Lozoya Maximiliano' },
+      { id: 's17', name: 'Lugo Piña Juan Antonio' },
+      { id: 's18', name: 'Luna Garza Valeria Alejandra' },
+      { id: 's19', name: 'Martínez Velázquez Jonathan' },
+      { id: 's20', name: 'Medina Aldabar David Alberto' },
+      { id: 's21', name: 'Morales Montoya América Victoria' },
+      { id: 's22', name: 'Muro Barbosa Paulina Guadalupe' },
+      { id: 's23', name: 'Nieto Guerra Sebastián' },
+      { id: 's24', name: 'Padilla Martínez Rosario' },
+      { id: 's25', name: 'Pardo Jimenez Edgar Homero' },
+      { id: 's26', name: 'Rodríguez Dávila Jessica Geovanna' },
+      { id: 's27', name: 'Rodríguez Hernández Adileny' },
+      { id: 's28', name: 'Rojas Hernández Danna' },
+      { id: 's29', name: 'Rueda Castañeda Zaid Manuel' },
+      { id: 's30', name: 'Soriano Tinoco Rebecca' },
+      { id: 's31', name: 'Sánchez Herrera Alejandro Gabriel' },
+      { id: 's32', name: 'Venegas Hernández Blanca Elizabeth' },
+      { id: 's33', name: 'Villalpando González Maximiliano' },
+      { id: 's34', name: 'Zamora Ramos Saired Victoria' },
+      { id: 's35', name: 'Obba Kailani Reyna Sias' }
+    ],
+    payments: {},
+    expenses: [],
+    papeleria: { fee: 450, paid: {} },
+    posada: { fee: 200, paid: {} },
+    adminPassword: '1A2026'
+  };
+
+  let currentMonth = new Date();
+  currentMonth.setDate(1);
+  let historyStudentId = null;
+  let photoViewerId = null;
+  let pendingPhoto = null; // foto ya comprimida, lista para adjuntar al siguiente gasto
+  let currentTab = 'resumen';
+  let editStudentId = null;
+  let alumnosSearch = '';
+  let alumnosStatusFilter = 'all'; // all | paid | pending
+  let posadaSearch = '';
+  let posadaStatusFilter = 'all';
+  let papeleriaSearch = '';
+  let papeleriaStatusFilter = 'all'; // all | paid | pending
+  let gastosSearch = '';
+  let gastosCategoryFilter = 'all';
+  let gastosFundFilter = 'all'; // all | monthly | papeleria | posada
+  let currentRole = null; // 'admin' | 'usuario' | null (sin elegir)
+  let loginError = '';
+
+  const CATEGORIES = ['Materiales', 'Eventos/Fiesta', 'Decoración', 'Refrigerios', 'Regalos', 'Otro'];
+  const CAT_META = {
+    'Materiales':      { bg: '#DCEEFD', fg: '#1D6FBF', icon: '📚' },
+    'Eventos/Fiesta':  { bg: '#FCEBD0', fg: '#B4780C', icon: '🎉' },
+    'Decoración':      { bg: '#EDE4FD', fg: '#6B3FC9', icon: '🎈' },
+    'Refrigerios':     { bg: '#FFE7D6', fg: '#C15A1E', icon: '🍪' },
+    'Regalos':         { bg: '#FDE0E8', fg: '#C23A63', icon: '🎁' },
+    'Otro':            { bg: '#E6E8F0', fg: '#5B6180', icon: '📦' }
+  };
+  function catMeta(cat) { return CAT_META[cat] || CAT_META['Otro']; }
+
+  const AVATAR_COLORS = ['#4A55E8','#F0506E','#22B573','#F5A623','#8B5CF6','#3B9EF5','#FF8A3D','#EC4899'];
+  function avatarColor(id) {
+    let h = 0;
+    for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % AVATAR_COLORS.length;
+    return AVATAR_COLORS[Math.abs(h) % AVATAR_COLORS.length];
+  }
+  function initials(name) {
+    const parts = name.trim().split(/\s+/);
+    return ((parts[0]||'')[0] || '') .toUpperCase();
+  }
+
+  function monthKey(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
+  function monthLabel(d) { return MESES[d.getMonth()] + ' ' + d.getFullYear(); }
+  function uid() { return Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
+
+  // Comprime y redimensiona la foto del ticket para que no pese demasiado (la app la guarda como texto)
+  function resizeImageFile(file, maxDim, quality) {
+    maxDim = maxDim || 1000; quality = quality || 0.65;
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > height && width > maxDim) { height = Math.round(height * (maxDim / width)); width = maxDim; }
+          else if (height >= width && height > maxDim) { width = Math.round(width * (maxDim / height)); height = maxDim; }
+          const canvas = document.createElement('canvas');
+          canvas.width = width; canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => reject(new Error('No se pudo leer la imagen'));
+        img.src = e.target.result;
+      };
+      reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
+      reader.readAsDataURL(file);
+    });
+  }
+  function fmtMoney(n) {
+    return '$' + (Math.round(n * 100) / 100).toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  }
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str || '';
+    return div.innerHTML;
+  }
+
+  const FIREBASE_URL = 'https://fondo-salon-1a-default-rtdb.firebaseio.com/';
+  const DATA_ENDPOINT = FIREBASE_URL + 'salonData.json';
+  let syncStatus = 'connecting'; // 'connecting' | 'synced' | 'offline'
+
+  // Firebase borra las listas/objetos vacíos al guardarlos (p.ej. "paid: {}" desaparece).
+  // Esta función rellena cualquier pieza que falte para que la app nunca se rompa.
+  function normalizeData() {
+    if (!data.payments || typeof data.payments !== 'object') data.payments = {};
+    if (Array.isArray(data.expenses)) {
+      // compatibilidad con el formato anterior (lista) -> lo convierte a objeto por id
+      const obj = {};
+      data.expenses.forEach(e => { if (e && e.id) obj[e.id] = e; });
+      data.expenses = obj;
+    } else if (!data.expenses || typeof data.expenses !== 'object') {
+      data.expenses = {};
+    }
+    if (!Array.isArray(data.students)) data.students = [];
+    if (!data.papeleria || typeof data.papeleria !== 'object') data.papeleria = {};
+    if (data.papeleria.fee === undefined || data.papeleria.fee === null) data.papeleria.fee = 450;
+    if (!data.papeleria.paid || typeof data.papeleria.paid !== 'object') data.papeleria.paid = {};
+    if (!data.posada || typeof data.posada !== 'object') data.posada = {};
+    if (data.posada.fee === undefined || data.posada.fee === null) data.posada.fee = 200;
+    if (!data.posada.paid || typeof data.posada.paid !== 'object') data.posada.paid = {};
+    if (Array.isArray(data.receipts)) {
+      const o = {}; data.receipts.forEach(r => { if (r && r.folio) o['f' + r.folio] = r; }); data.receipts = o;
+    } else if (!data.receipts || typeof data.receipts !== 'object') data.receipts = {};
+    if (data.monthlyFee === undefined || data.monthlyFee === null) data.monthlyFee = 100;
+    if (!data.adminPassword) data.adminPassword = '1A2026';
+  }
+
+  async function loadData() {
+    // 1) Carga instantánea desde la copia local (por si no hay internet)
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) data = Object.assign(data, JSON.parse(raw));
+    } catch (e) { /* sin copia local todavía */ }
+    normalizeData();
+    render();
+
+    // 2) Trae la versión más reciente de la nube (compartida entre dispositivos)
+    try {
+      const res = await fetch(DATA_ENDPOINT);
+      if (res.ok) {
+        const cloud = await res.json();
+        if (cloud) {
+          data = cloud; // la nube manda: si algo ya no existe ahí (se vació), no se conserva lo viejo
+          normalizeData();
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+        } else {
+          // La nube está vacía todavía: sube los datos actuales como punto de partida compartido
+          await fetch(DATA_ENDPOINT, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        }
+        syncStatus = 'synced';
+      } else {
+        syncStatus = 'offline';
+      }
+    } catch (e) {
+      syncStatus = 'offline';
+      console.error('No se pudo conectar con la nube, usando datos guardados en este dispositivo', e);
+    }
+    render();
+    startSyncPolling();
+  }
+
+  // Guarda solo en este dispositivo (respaldo sin conexión)
+  function cacheLocally() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  // Actualiza SOLO las rutas indicadas en la nube (nunca sobreescribe todo el documento),
+  // así dos dispositivos guardando cosas distintas al mismo tiempo no se pisan entre sí.
+  // patch = { "payments/s01/2026-08": 100, "expenses/abc123": null, ... }  (null = borrar esa ruta)
+  async function patchCloud(patch) {
+    cacheLocally();
+    try {
+      await fetch(DATA_ENDPOINT, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) });
+      syncStatus = 'synced';
+    } catch (e) {
+      syncStatus = 'offline';
+      console.error('No se pudo guardar en la nube (sin internet). Se guardó solo en este dispositivo.', e);
+    }
+  }
+
+  // Guardado completo: solo se usa para sembrar la nube la primera vez (ver loadData)
+  async function saveData() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    try {
+      await fetch(DATA_ENDPOINT, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      syncStatus = 'synced';
+    } catch (e) {
+      syncStatus = 'offline';
+      console.error('No se pudo guardar en la nube (sin internet). Se guardó solo en este dispositivo.', e);
+    }
+  }
+
+  function startSyncPolling() {
+    setInterval(refreshFromCloud, 6000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshFromCloud();
+    });
+  }
+
+  async function refreshFromCloud() {
+    if (!currentRole) return;
+    const active = document.activeElement;
+    const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'SELECT');
+    if (isTyping) return;
+    try {
+      const res = await fetch(DATA_ENDPOINT);
+      if (!res.ok) { syncStatus = 'offline'; return; }
+      const cloud = await res.json();
+      syncStatus = 'synced';
+      if (cloud && JSON.stringify(cloud) !== JSON.stringify(data)) {
+        data = cloud; // la nube manda: si algo ya no existe ahí (se vació), no se conserva lo viejo
+        normalizeData();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+        render();
+      }
+    } catch (e) {
+      syncStatus = 'offline';
+    }
+  }
+
+  function totalsForMonth(mKey) {
+    let income = 0;
+    data.students.forEach(s => {
+      const p = data.payments[s.id] && data.payments[s.id][mKey];
+      if (p) income += Number(p);
+    });
+    let expense = 0;
+    Object.values(data.expenses).forEach(e => { if (expenseFund(e) !== 'posada' && e.date && e.date.slice(0,7) === mKey) expense += Number(e.amount); });
+    return { income, expense };
+  }
+
+  function expenseFund(e) { return e.fund === 'papeleria' ? 'papeleria' : (e.fund === 'posada' ? 'posada' : 'monthly'); }
+  function fundLabel(f) { return f === 'papeleria' ? 'Papelería' : (f === 'posada' ? 'Posada' : 'Mensual'); }
+
+  function fundTotals() {
+    let monthlyIncome = 0;
+    Object.values(data.payments).forEach(months => { Object.values(months).forEach(v => monthlyIncome += Number(v)); });
+    const papeleriaIncome = Object.values(data.papeleria.paid).reduce((a,b) => a + Number(b), 0);
+    const posadaIncome = Object.values(data.posada.paid).reduce((a,b) => a + Number(b), 0);
+    let monthlyExpense = 0, papeleriaExpense = 0, posadaExpense = 0;
+    Object.values(data.expenses).forEach(e => {
+      const f = expenseFund(e);
+      if (f === 'papeleria') papeleriaExpense += Number(e.amount);
+      else if (f === 'posada') posadaExpense += Number(e.amount);
+      else monthlyExpense += Number(e.amount);
+    });
+    return {
+      monthlyIncome, papeleriaIncome, posadaIncome, monthlyExpense, papeleriaExpense, posadaExpense,
+      monthlyBalance: monthlyIncome - monthlyExpense,
+      papeleriaBalance: papeleriaIncome - papeleriaExpense,
+      posadaBalance: posadaIncome - posadaExpense
+    };
+  }
+
+  function papeleriaTotals() {
+    const paidValues = Object.values(data.papeleria.paid);
+    const collected = paidValues.reduce((a,b) => a + Number(b), 0);
+    return { collected, paidCount: paidValues.length, expected: data.students.length * data.papeleria.fee };
+  }
+
+  function posadaTotals() {
+    const paidValues = Object.values(data.posada.paid);
+    const collected = paidValues.reduce((a,b) => a + Number(b), 0);
+    return { collected, paidCount: paidValues.length, expected: data.students.length * data.posada.fee };
+  }
+
+
+  // =====================================================================
+  //  RECIBOS DE PAGO  (folio consecutivo único, vista previa, impresión)
+  // =====================================================================
+  const FOLIO_START = 125;
+  const RC_CITY = 'Nuevo Laredo, Tamaulipas';
+  const RC_TZ = 'America/Matamoros';
+  const RC_MAX_AMOUNT = 99999.99;
+  const RC_PER_PAGE = 3;
+  const RC_CONCEPTS = {
+    mensualidad: { label: 'Cuota mensual', short: 'Mensualidad' },
+    papeleria:   { label: 'Cooperación de papelería', short: 'Papelería' },
+    posada:      { label: 'Cooperación de posada', short: 'Posada' }
+  };
+  const SALON_BASE = FIREBASE_URL + 'salonData/';
+  const SIGNATURE_PNG = 'data:image/png;base64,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';
+  const RC_WM_SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='136' height='56'><g fill='#B4BDE8' fill-opacity='.42' font-family='Arial' font-style='italic' font-weight='bold' font-size='13'><text x='4' y='20'>Fondo 1°A</text><path d='M58 8l1.8 4.2L64 14l-4.2 1.8L58 20l-1.8-4.2L52 14l4.2-1.8z'/><text x='72' y='48'>Fondo 1°A</text><path d='M126 36l1.8 4.2L132 42l-4.2 1.8L126 48l-1.8-4.2L120 42l4.2-1.8z'/></g></svg>";
+  const RC_WM = "url('data:image/svg+xml," + encodeURIComponent(RC_WM_SVG).replace(/'/g, '%27') + "')";
+
+  // ---------- utilidades ----------
+  function rcMoneyOk(a) {
+    return typeof a === 'number' && isFinite(a) && a > 0 && a <= RC_MAX_AMOUNT && Math.abs(a * 100 - Math.round(a * 100)) < 1e-6;
+  }
+  function rcNumWords(n) { // entero 0..999999
+    const U = ['cero','un','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiún','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+    const T = ['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+    const C = ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+    function lt1000(x) {
+      if (x === 100) return 'cien';
+      const out = []; const c = Math.floor(x / 100), r = x % 100;
+      if (c) out.push(C[c]);
+      if (r) {
+        if (r < 30) out.push(U[r]);
+        else { const t = Math.floor(r / 10), u = r % 10; out.push(u ? T[t] + ' y ' + U[u] : T[t]); }
+      }
+      return out.join(' ');
+    }
+    if (n === 0) return 'cero';
+    const th = Math.floor(n / 1000), rest = n % 1000, parts = [];
+    if (th) parts.push(th === 1 ? 'mil' : lt1000(th) + ' mil');
+    if (rest) parts.push(lt1000(rest));
+    return parts.join(' ');
+  }
+  function rcAmountWords(amount) {
+    const cents = Math.round(amount * 100);
+    const pesos = Math.floor(cents / 100), c = cents % 100;
+    return (rcNumWords(pesos) + (pesos === 1 ? ' peso ' : ' pesos ')).toUpperCase() + String(c).padStart(2, '0') + '/100 M.N.';
+  }
+  function rcDateParts(ts) {
+    const parts = new Intl.DateTimeFormat('es-MX', { timeZone: RC_TZ, day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(new Date(ts));
+    const g = t => (parts.find(p => p.type === t) || {}).value || '';
+    return { d: g('day'), m: g('month'), y: g('year') };
+  }
+  function rcDateShort(ts) {
+    return new Intl.DateTimeFormat('es-MX', { timeZone: RC_TZ, day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(ts));
+  }
+  function rcPeriodLabel(period) {
+    const m = /^(\d{4})-(\d{2})$/.exec(period || '');
+    return m ? MESES[Number(m[2]) - 1] + ' ' + m[1] : '';
+  }
+  function rcConceptText(r) {
+    const base = (RC_CONCEPTS[r.concept] || {}).label || '';
+    return r.concept === 'mensualidad' ? base + ' — ' + rcPeriodLabel(r.period) : base;
+  }
+  function rcList() {
+    return Object.values(data.receipts || {}).filter(r => r && Number.isInteger(r.folio)).sort((a, b) => a.folio - b.folio);
+  }
+  function rcPaidAmount(sid, concept, period) {
+    let v;
+    if (concept === 'mensualidad') v = data.payments[sid] ? data.payments[sid][period] : 0;
+    else if (concept === 'papeleria') v = data.papeleria.paid[sid];
+    else if (concept === 'posada') v = data.posada.paid[sid];
+    v = Number(v);
+    return isFinite(v) && v > 0 ? Math.round(v * 100) / 100 : 0;
+  }
+  function rcActiveFor(sid, concept, period) {
+    return rcList().filter(r => r.status === 'active' && r.studentId === sid && r.concept === concept && (r.period || '') === (period || ''));
+  }
+
+  // ---------- cola por pago (evita duplicados por toques rápidos) ----------
+  const rcQueues = {};
+  const rcBusy = new Set();
+  function rcKey(sid, concept, period) { return [sid, concept, concept === 'mensualidad' ? period : ''].join('|'); }
+  function rcQueue(key, fn) {
+    rcBusy.add(key);
+    const prev = rcQueues[key] || Promise.resolve();
+    const next = prev.then(fn, fn).catch(e => console.error('recibo', e)).then(() => {
+      if (rcQueues[key] === next) { delete rcQueues[key]; rcBusy.delete(key); }
+      render(); rcRender();
+    });
+    rcQueues[key] = next;
+    return next;
+  }
+
+  // ---------- nube ----------
+  async function rcSyncFromCloud() {
+    const r = await fetch(SALON_BASE + 'receipts.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('sin conexión');
+    const cloud = await r.json();
+    const obj = {};
+    if (Array.isArray(cloud)) cloud.forEach(x => { if (x && x.folio) obj['f' + x.folio] = x; });
+    else if (cloud && typeof cloud === 'object') Object.assign(obj, cloud);
+    data.receipts = obj;
+  }
+
+  // Reclama el siguiente folio libre: se crea receipts/f<N> SOLO si no existe (if-match: null_etag).
+  // Si otro dispositivo ya lo tomó, Firebase responde 412 y se intenta con el siguiente número.
+  async function rcClaimFolio(rec) {
+    const counterUrl = SALON_BASE + 'folioCounter.json';
+    let hint = FOLIO_START - 1;
+    const cr = await fetch(counterUrl, { cache: 'no-store' });
+    if (!cr.ok) throw new Error('sin conexión');
+    const cv = await cr.json();
+    if (Number.isInteger(cv) && cv > hint && cv < 10000000) hint = cv;
+    rcList().forEach(x => { if (x.folio > hint) hint = x.folio; });
+    for (let i = 0; i < 80; i++) {
+      const n = hint + 1 + i;
+      const url = SALON_BASE + 'receipts/f' + n + '.json';
+      const body = Object.assign({}, rec, { folio: n, issuedAt: { '.sv': 'timestamp' } });
+      const p = await fetch(url, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'if-match': 'null_etag' }, body: JSON.stringify(body) });
+      if (p.status === 412) continue;
+      if (!p.ok) throw new Error('HTTP ' + p.status);
+      const v = await (await fetch(url, { cache: 'no-store' })).json();
+      if (!v || v.nonce !== rec.nonce) continue; // otro dispositivo se quedó con ese folio
+      if (typeof v.issuedAt !== 'number') v.issuedAt = Date.now();
+      try { // avanza el contador (solo hacia adelante; es una pista, la unicidad la garantiza el paso anterior)
+        const cur = await (await fetch(counterUrl, { cache: 'no-store' })).json();
+        if (!Number.isInteger(cur) || cur < n) await fetch(counterUrl, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(n) });
+      } catch (e) {}
+      return v;
+    }
+    throw new Error('no se pudo asignar folio');
+  }
+
+  async function rcCancel(rec, reason) {
+    if (!isAdmin()) throw new Error('solo administrador');
+    if (rec.status === 'cancelled') return;
+    const r = await fetch(SALON_BASE + 'receipts/f' + rec.folio + '.json', {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'cancelled', cancelReason: reason, cancelledAt: { '.sv': 'timestamp' } })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    rec.status = 'cancelled'; rec.cancelReason = reason; rec.cancelledAt = Date.now();
+    cacheLocally();
+  }
+
+  // Deja el recibo vigente consistente con el pago actual. Devuelve {receipt?, error?, created?}
+  async function rcReconcile(sid, concept, period, issue) {
+    if (!isAdmin()) return { error: 'Solo el administrador puede generar recibos.' };
+    if (!RC_CONCEPTS[concept]) return { error: 'Concepto no válido.' };
+    if (concept === 'mensualidad' && !/^\d{4}-(0[1-9]|1[0-2])$/.test(period || '')) return { error: 'Mes no válido.' };
+    if (concept !== 'mensualidad') period = '';
+    const st = data.students.find(s => s.id === sid);
+    try {
+      await rcSyncFromCloud();
+      const amount = rcPaidAmount(sid, concept, period);
+      const actives = rcActiveFor(sid, concept, period);
+      if (amount <= 0) {
+        for (const r of actives) await rcCancel(r, 'pago desmarcado');
+        return { cancelled: actives.length };
+      }
+      const match = actives.find(r => Math.abs(r.amount - amount) < 0.005);
+      if (match) {
+        for (const r of actives) if (r !== match) await rcCancel(r, 'duplicado');
+        return { receipt: match };
+      }
+      for (const r of actives) await rcCancel(r, 'monto modificado');
+      if (!issue && !actives.length) return {};
+      if (!st) return { error: 'Alumno no encontrado.' };
+      if (!rcMoneyOk(amount)) return { error: 'El monto debe ser mayor a $0 y de máximo $99,999.99 (con centavos).' };
+      const rec = { studentId: sid, studentName: st.name, concept, period, amount, status: 'active', nonce: uid() + uid() };
+      const saved = await rcClaimFolio(rec);
+      data.receipts['f' + saved.folio] = saved;
+      cacheLocally();
+      return { receipt: saved, created: true };
+    } catch (e) {
+      return { error: 'No se pudo generar el recibo (' + (/fetch|network|load failed/i.test(e.message || '') ? 'sin conexión' : (e.message || 'sin conexión')) + '). El pago sí quedó registrado; vuelve a intentarlo con “🧾 Generar recibo”.' };
+    }
+  }
+
+  function rcRequest(sid, concept, period, issue) {
+    if (!isAdmin()) return Promise.resolve();
+    const key = rcKey(sid, concept, period);
+    const p = rcQueue(key, async () => {
+      const res = await rcReconcile(sid, concept, period, issue);
+      if (res.error) rcToast(res.error, true);
+      else if (res.created) rcToast('🧾 Recibo #' + res.receipt.folio + ' generado', false, res.receipt.folio);
+      else if (res.cancelled) rcToast('Recibo cancelado (el pago se desmarcó). El folio no se reutiliza.', false);
+    });
+    render(); // muestra “generando…”
+    return p;
+  }
+
+  function rcCancelStudent(sid) {
+    rcList().filter(r => r.studentId === sid && r.status === 'active').forEach(r => {
+      rcQueue('cancel|' + r.folio, async () => {
+        try { await rcCancel(r, 'alumno eliminado'); } catch (e) { rcToast('No se pudo cancelar el recibo #' + r.folio, true); }
+      });
+    });
+  }
+
+  function rcRowLink(sid, concept, period, isPaid) {
+    if (!isAdmin() || !isPaid) return '';
+    const key = rcKey(sid, concept, period);
+    if (rcBusy.has(key)) return ' · <span class="rc-link busy">🧾 generando…</span>';
+    const a = rcActiveFor(sid, concept, period)[0];
+    if (a) return ' · <span class="rc-link" data-rc-view="' + a.folio + '">🧾 #' + a.folio + '</span>';
+    return ' · <span class="rc-link warn" data-rc-issue="' + escapeHtml(key) + '">🧾 Generar recibo</span>';
+  }
+
+  // ---------- resumen (tarjeta en la pestaña Resumen) ----------
+  function rcSummaryCard() {
+    const list = rcList();
+    const pending = list.filter(r => r.status === 'active' && !r.printedAt).length;
+    const last = list.length ? list[list.length - 1].folio : null;
+    return `
+      <div class="fs-card">
+        <div class="fs-card-title">🧾 Recibos de pago</div>
+        <div class="fs-settings-row"><label>Por imprimir</label><strong>${pending}</strong></div>
+        <div class="fs-settings-row"><label>Último folio</label><strong>${last === null ? 'aún ninguno (el primero será ' + FOLIO_START + ')' : last}</strong></div>
+        <button class="fs-export-full" id="rcOpenBtn">🧾 Ver, vista previa e imprimir</button>
+      </div>`;
+  }
+
+  // ---------- pagos ya marcados que no tienen recibo ----------
+  function rcMissingList() {
+    const out = [];
+    data.students.forEach(s => {
+      Object.keys(data.payments[s.id] || {}).sort().forEach(mk => {
+        if (rcPaidAmount(s.id, 'mensualidad', mk) > 0 && !rcActiveFor(s.id, 'mensualidad', mk).length) out.push([s.id, 'mensualidad', mk]);
+      });
+      ['papeleria', 'posada'].forEach(c => {
+        if (rcPaidAmount(s.id, c, '') > 0 && !rcActiveFor(s.id, c, '').length) out.push([s.id, c, '']);
+      });
+    });
+    return out;
+  }
+
+  // ---------- interfaz: lista de recibos y vista previa ----------
+  const rcUI = { open: false, filter: 'pending', q: '', selected: new Set(), preview: null, printing: false };
+  let rcToastTimer = null;
+  let rcLayer = null;
+
+  function rcToast(msg, isErr, folio) {
+    const el = document.getElementById('rcToast');
+    if (!el) return;
+    el.innerHTML = '<div class="t' + (isErr ? ' err' : '') + '">' + escapeHtml(msg) + (folio ? ' <span data-rc-view="' + folio + '">Ver</span>' : '') + '</div>';
+    el.style.display = 'flex';
+    clearTimeout(rcToastTimer);
+    rcToastTimer = setTimeout(() => { el.style.display = 'none'; }, isErr ? 9000 : 5000);
+  }
+
+  function rcStatusOf(r) { return r.status === 'cancelled' ? 'cancelled' : (r.printedAt ? 'printed' : 'pending'); }
+
+  function rcVisible() {
+    const q = rcUI.q.trim().toLowerCase();
+    return rcList().filter(r => {
+      const st = rcStatusOf(r);
+      if (rcUI.filter === 'pending' && st !== 'pending') return false;
+      if (rcUI.filter === 'printed' && st !== 'printed') return false;
+      if (rcUI.filter === 'cancelled' && st !== 'cancelled') return false;
+      if (q && !((r.studentName || '').toLowerCase().includes(q) || String(r.folio) === q.replace('#', ''))) return false;
+      return true;
+    }).reverse();
+  }
+
+  function rcRender() {
+    if (!rcLayer) return;
+    const active = document.activeElement;
+    const focusId = active && active.id && rcLayer.contains(active) ? active.id : null;
+    const selStart = focusId && typeof active.selectionStart === 'number' ? active.selectionStart : null;
+    const oldBody = rcLayer.querySelector('.rc-body'); const oldSheets = rcLayer.querySelector('.rc-sheets');
+    const scrollBody = oldBody ? oldBody.scrollTop : 0; const scrollSheets = oldSheets ? oldSheets.scrollTop : 0;
+    let html = '';
+    if (rcUI.preview) html = rcPreviewHtml();
+    else if (rcUI.open) html = rcListHtml();
+    rcLayer.innerHTML = html;
+    document.body.classList.toggle('rc-has-preview', !!rcUI.preview);
+    if (rcUI.preview) rcFitSheets();
+    const nb = rcLayer.querySelector('.rc-body'); if (nb) nb.scrollTop = scrollBody;
+    const ns = rcLayer.querySelector('.rc-sheets'); if (ns) ns.scrollTop = scrollSheets;
+    if (focusId) {
+      const el = document.getElementById(focusId);
+      if (el) { el.focus(); if (selStart !== null && el.setSelectionRange) { try { el.setSelectionRange(selStart, selStart); } catch (e) {} } }
+    }
+  }
+
+  function rcListHtml() {
+    const all = rcList();
+    const act = all.filter(r => r.status === 'active');
+    rcUI.selected.forEach(f => { const r = data.receipts['f' + f]; if (!r || r.status !== 'active') rcUI.selected.delete(f); });
+    const vis = rcVisible();
+    const pendingCount = act.filter(r => !r.printedAt).length;
+    const missingNums = [];
+    if (all.length) { const have = new Set(all.map(r => r.folio)); for (let n = FOLIO_START; n < all[all.length - 1].folio; n++) if (!have.has(n)) missingNums.push(n); }
+    const mismatched = act.filter(r => Math.abs(rcPaidAmount(r.studentId, r.concept, r.period) - r.amount) > 0.004);
+    const missing = rcMissingList();
+    const seenK = {}; const dupFolios = [];
+    act.forEach(r => { const k = rcKey(r.studentId, r.concept, r.period); (seenK[k] = seenK[k] || []).push(r.folio); });
+    Object.values(seenK).forEach(a => { if (a.length > 1) dupFolios.push(a.join(' y ')); });
+    const rows = vis.map(r => {
+      const st = rcStatusOf(r);
+      const badge = st === 'cancelled' ? '<span class="rc-badge cancelled">Cancelado</span>' : (st === 'printed' ? '<span class="rc-badge printed">Impreso</span>' : '<span class="rc-badge pending">Por imprimir</span>');
+      const warn = mismatched.includes(r) ? ' <span class="rc-badge cancelled">⚠ no coincide con el pago</span>' : '';
+      return `<div class="rc-row">
+        ${r.status === 'active' ? `<input type="checkbox" data-rc-sel="${r.folio}" ${rcUI.selected.has(r.folio) ? 'checked' : ''}>` : '<span class="ph"></span>'}
+        <div class="rc-row-main">
+          <div class="rc-row-name">#${r.folio} · ${escapeHtml(r.studentName || '')}</div>
+          <div class="rc-row-sub">${escapeHtml(rcConceptText(r))} · ${rcDateShort(r.issuedAt)} ${badge}${warn}</div>
+        </div>
+        <div class="rc-amt">${fmtMoney(r.amount)}</div>
+        <button class="rc-eye" data-rc-view="${r.folio}" title="Vista previa">👁</button>
+      </div>`;
+    }).join('');
+    const nSel = rcUI.selected.size;
+    return `
+      <div class="rc-overlay" id="rcOverlay">
+        <div class="rc-panel">
+          <div class="rc-head"><div class="rc-title">🧾 Recibos de pago</div><button class="rc-x" id="rcClose">✕</button></div>
+          <div class="rc-body">
+            <div class="rc-stats">
+              <div class="rc-stat"><b>${pendingCount}</b>por imprimir</div>
+              <div class="rc-stat"><b>${act.length}</b>vigentes</div>
+              <div class="rc-stat"><b>${all.length ? all[all.length - 1].folio : '—'}</b>último folio</div>
+            </div>
+            ${missingNums.length ? `<div class="rc-warn">⚠ Folios que faltan en la serie: ${missingNums.slice(0, 12).join(', ')}${missingNums.length > 12 ? '…' : ''}. Revisa si hubo un fallo al generarlos.</div>` : ''}
+            ${dupFolios.length ? `<div class="rc-warn">⚠ Hay recibos vigentes duplicados para un mismo pago (folios ${dupFolios.join('; ')}). Abre uno con 👁 y cancélalo.</div>` : ''}
+            ${mismatched.length ? `<div class="rc-warn">⚠ ${mismatched.length} recibo(s) vigente(s) ya no coinciden con el pago registrado. No los entregues sin revisarlos.</div>` : ''}
+            ${missing.length ? `<button class="rc-btn" id="rcGenMissing" style="width:100%; margin-bottom:6px;">Generar recibos de ${missing.length} pago(s) ya marcados sin recibo</button>` : ''}
+            <div class="rc-bar">
+              <input type="text" id="rcSearch" placeholder="Buscar alumno o folio…" value="${escapeHtml(rcUI.q)}">
+              <select id="rcFilter">
+                <option value="pending" ${rcUI.filter === 'pending' ? 'selected' : ''}>Por imprimir</option>
+                <option value="all" ${rcUI.filter === 'all' ? 'selected' : ''}>Todos</option>
+                <option value="printed" ${rcUI.filter === 'printed' ? 'selected' : ''}>Impresos</option>
+                <option value="cancelled" ${rcUI.filter === 'cancelled' ? 'selected' : ''}>Cancelados</option>
+              </select>
+            </div>
+            ${rows || '<div class="rc-empty">No hay recibos en este filtro.</div>'}
+          </div>
+          <div class="rc-foot">
+            <button class="rc-btn" id="rcSelAll">Seleccionar visibles</button>
+            <button class="rc-btn primary" id="rcPreviewBtn" ${nSel ? '' : 'disabled'}>Vista previa e imprimir (${nSel})</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function rcSheetHtml(list) {
+    const pages = [];
+    for (let i = 0; i < list.length; i += RC_PER_PAGE) pages.push(list.slice(i, i + RC_PER_PAGE));
+    return pages.map((pg, i) => `
+      <div class="rc-page-wrap"><div class="rc-page">
+        ${pg.map(rcOneHtml).join('')}
+        <div class="rc-foot-note">Hoja ${i + 1} de ${pages.length}</div>
+      </div></div>`).join('');
+  }
+
+  function rcOneHtml(r) {
+    const dp = rcDateParts(r.issuedAt);
+    const e = escapeHtml;
+    const money = fmtMoney(r.amount);
+    const words = rcAmountWords(r.amount);
+    const concept = rcConceptText(r);
+    const reprint = r.printedAt && r.status === 'active' ? '<div class="rc-reprint">REIMPRESIÓN</div>' : '';
+    const cancel = r.status === 'cancelled' ? '<div class="rc-cancel">CANCELADO</div>' : '';
+    const nobox = `<div class="rc-no"><small>No.</small><b>${r.folio}</b></div>`;
+    return `
+      <div class="rc-r">
+        <div class="rc-stub"><div class="rc-col">
+          <div class="rc-top"><div class="rc-banner">RECIBO DE DINERO</div>${nobox}</div>
+          <div class="rc-box">
+            <div class="rc-ln"><span class="lb">En</span><span class="v sm">${e(RC_CITY)}</span></div>
+            <div class="rc-ln"><span class="lb">a</span><span class="v sm">${e(dp.d)} de ${e(dp.m)} de ${e(dp.y)}</span></div>
+            <div class="rc-ln"><span class="lb">Recibí de</span><span class="v sm">${e(r.studentName)}</span></div>
+            <div class="rc-ln"><span class="lb">La cantidad de:</span><span class="v sm">${money}</span></div>
+            <div class="rc-ln"><span class="lb">por concepto de</span><span class="v sm">${e(concept)}</span></div>
+            <div class="rc-bueno"><div class="rc-pay"><div class="rc-chk"><span><i></i>Efectivo</span><span><i></i>Transferencia</span></div><div class="rc-amtbox"><span>$</span>${e(Number(r.amount).toFixed(2))}</div></div></div>
+          </div>
+        </div></div>
+        <div class="rc-main"><div class="rc-col">
+          <div class="rc-top"><div class="rc-banner" style="flex:1;">RECIBO DE DINERO</div>${nobox}</div>
+          <div class="rc-box">
+            ${reprint}
+            <div class="rc-ln rc-l1"><span class="lb">En</span><span class="v" style="flex:1.8;">${e(RC_CITY)}</span><span class="lb">a</span><span class="v" style="flex:.3;text-align:center;">${e(dp.d)}</span><span class="lb">de</span><span class="v" style="flex:.8;text-align:center;">${e(dp.m)}</span><span class="lb">de</span><span class="v" style="flex:.42;text-align:center;">${e(dp.y)}</span></div>
+            <div class="rc-cap">Lugar y Fecha de Expedición</div>
+            <div class="rc-ln"><span class="lb">Recibí de</span><span class="v">${e(r.studentName)}</span></div>
+            <div class="rc-ln"><span class="lb">La cantidad de:</span><span class="v">${money}</span></div>
+            <div class="rc-words">${e(words)}<small>Cantidad con letra</small></div>
+            <div class="rc-ln"><span class="lb">por concepto de</span><span class="v">${e(concept)}</span></div>
+            <div class="rc-bot">
+              <div class="rc-sign"><img src="${SIGNATURE_PNG}" alt=""><small>Nombre y Firma del que recibe</small></div>
+              <div class="rc-bueno"><div class="t">BUENO POR</div><div class="rc-pay"><div class="rc-chk"><span><i></i>Efectivo</span><span><i></i>Transferencia</span></div><div class="rc-amtbox"><span>$</span>${e(Number(r.amount).toFixed(2))}</div></div></div>
+            </div>
+          </div>
+        </div></div>
+        ${cancel}
+      </div>`;
+  }
+
+  function rcPreviewList() {
+    return (rcUI.preview || []).map(f => data.receipts['f' + f]).filter(Boolean).sort((a, b) => a.folio - b.folio);
+  }
+
+  function rcPreviewHtml() {
+    const list = rcPreviewList();
+    const bad = list.filter(r => r.status !== 'active' || !rcMoneyOk(r.amount) || !RC_CONCEPTS[r.concept]);
+    const printable = list.length > 0 && bad.length === 0;
+    const pages = Math.ceil(list.length / RC_PER_PAGE);
+    return `
+      <div class="rc-prev">
+        <div class="rc-prev-bar">
+          <button class="rc-btn" id="rcBack">← Volver</button>
+          <div class="t">Vista previa · ${list.length} recibo(s) · ${pages} hoja(s) carta</div>
+          ${list.length === 1 && list[0].status === 'active' ? '<button class="rc-btn" id="rcCancelOne">Cancelar</button>' : ''}
+          <button class="rc-btn primary" id="rcPrint" style="flex:none;" ${printable ? '' : 'disabled'}>🖨 Imprimir</button>
+        </div>
+        <div class="rc-sheets" id="rcSheets">${rcSheetHtml(list)}</div>
+      </div>`;
+  }
+
+  function rcFitSheets() {
+    const box = document.getElementById('rcSheets');
+    if (!box) return;
+    const avail = box.clientWidth - 16;
+    const s = Math.min(1, avail / 816);
+    box.querySelectorAll('.rc-page-wrap').forEach(w => {
+      w.style.width = (816 * s) + 'px'; w.style.height = (1056 * s) + 'px';
+      const p = w.querySelector('.rc-page'); p.style.transform = 'scale(' + s + ')';
+    });
+  }
+
+  function rcOpenPreview(folios) {
+    if (!isAdmin()) return;
+    rcUI.preview = folios; rcRender();
+  }
+
+  async function rcMarkPrinted(folios) {
+    const patch = {};
+    folios.forEach(f => { patch['receipts/f' + f + '/printedAt'] = { '.sv': 'timestamp' }; });
+    try {
+      const r = await fetch(DATA_ENDPOINT, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      folios.forEach(f => { const x = data.receipts['f' + f]; if (x && !x.printedAt) x.printedAt = Date.now(); });
+      cacheLocally();
+      rcToast('Marcados como impresos: ' + folios.length);
+    } catch (e) { rcToast('No se pudo marcar como impresos (sin conexión). Vuelve a intentarlo.', true); }
+    rcRender(); render();
+  }
+
+  async function rcGenerateMissing() {
+    const list = rcMissingList();
+    if (!list.length) return;
+    if (!confirm('Se generarán ' + list.length + ' recibo(s) con folios consecutivos y la fecha de HOY (no la fecha original del pago). ¿Continuar?')) return;
+    let ok = 0, fail = 0;
+    for (const [sid, concept, period] of list) {
+      await rcRequest(sid, concept, period, true);
+      if (rcActiveFor(sid, concept, period).length) ok++; else fail++;
+    }
+    rcToast('Recibos generados: ' + ok + (fail ? ' · con error: ' + fail : ''), !!fail);
+    rcRender();
+  }
+
+  function rcInit() {
+    const wmStyle = document.createElement('style'); wmStyle.textContent = '.rc-page{--rc-wm:' + RC_WM + ';}'; document.head.appendChild(wmStyle);
+    rcLayer = document.createElement('div'); rcLayer.id = 'receiptLayer'; document.body.appendChild(rcLayer);
+    const toast = document.createElement('div'); toast.id = 'rcToast'; document.body.appendChild(toast);
+
+    document.addEventListener('click', (ev) => {
+      const t = ev.target.closest ? ev.target.closest('[data-rc-view],[data-rc-issue],#rcOpenBtn,#rcClose,#rcOverlay,#rcSelAll,#rcPreviewBtn,#rcBack,#rcPrint,#rcCancelOne,#rcGenMissing,[data-rc-sel]') : null;
+      if (!t) return;
+      if (t.id === 'rcOverlay') { if (ev.target === t) { rcUI.open = false; rcRender(); } return; }
+      if (!isAdmin()) return;
+      if (t.hasAttribute('data-rc-view')) {
+        const f = Number(t.getAttribute('data-rc-view'));
+        if (data.receipts['f' + f]) { rcUI.open = true; rcOpenPreview([f]); }
+      } else if (t.hasAttribute('data-rc-issue')) {
+        const [sid, concept, period] = t.getAttribute('data-rc-issue').split('|');
+        rcRequest(sid, concept, period, true);
+      } else if (t.id === 'rcOpenBtn') { rcUI.open = true; rcRender(); }
+      else if (t.id === 'rcClose') { rcUI.open = false; rcRender(); }
+      else if (t.id === 'rcSelAll') {
+        const vis = rcVisible().filter(r => r.status === 'active');
+        const allOn = vis.length && vis.every(r => rcUI.selected.has(r.folio));
+        vis.forEach(r => allOn ? rcUI.selected.delete(r.folio) : rcUI.selected.add(r.folio));
+        rcRender();
+      }
+      else if (t.id === 'rcPreviewBtn') { if (rcUI.selected.size) rcOpenPreview([...rcUI.selected]); }
+      else if (t.id === 'rcBack') { rcUI.preview = null; rcRender(); }
+      else if (t.id === 'rcGenMissing') { rcGenerateMissing(); }
+      else if (t.id === 'rcCancelOne') {
+        const r = rcPreviewList()[0];
+        if (r && r.status === 'active' && confirm('¿Cancelar el recibo #' + r.folio + ' de ' + r.studentName + '?\n\nEl folio NO se reutiliza y el recibo queda marcado como CANCELADO.')) {
+          rcQueue('cancel|' + r.folio, async () => {
+            try { await rcCancel(r, 'cancelado por el administrador'); rcToast('Recibo #' + r.folio + ' cancelado'); }
+            catch (e) { rcToast('No se pudo cancelar (sin conexión). Inténtalo de nuevo.', true); }
+          });
+        }
+      }
+      else if (t.hasAttribute('data-rc-sel')) {
+        const f = Number(t.getAttribute('data-rc-sel'));
+        t.checked ? rcUI.selected.add(f) : rcUI.selected.delete(f);
+        rcRender();
+      }
+      if (t.id === 'rcPrint') {
+        const list = rcPreviewList().filter(r => r.status === 'active');
+        if (!list.length) return;
+        rcUI.printing = list.map(r => r.folio);
+        window.print();
+      }
+    });
+    document.addEventListener('input', (ev) => { if (ev.target && ev.target.id === 'rcSearch') { rcUI.q = ev.target.value; rcRender(); } });
+    document.addEventListener('change', (ev) => { if (ev.target && ev.target.id === 'rcFilter') { rcUI.filter = ev.target.value; rcRender(); } });
+    window.addEventListener('resize', rcFitSheets);
+    window.addEventListener('afterprint', () => {
+      const folios = rcUI.printing; rcUI.printing = false;
+      if (!folios || !isAdmin()) return;
+      const fresh = folios.filter(f => { const x = data.receipts['f' + f]; return x && !x.printedAt; });
+      setTimeout(() => {
+        if (fresh.length && confirm('¿Se imprimieron correctamente los ' + fresh.length + ' recibo(s)?\n\nAceptar = marcarlos como impresos.\nCancelar = dejarlos “por imprimir”.')) rcMarkPrinted(fresh);
+      }, 300);
+    });
+    // Si la sesión deja de ser admin, se cierra todo lo de recibos
+    setInterval(() => { if (!isAdmin() && (rcUI.open || rcUI.preview)) { rcUI.open = false; rcUI.preview = null; rcUI.selected.clear(); rcRender(); } }, 1500);
+    // Sincroniza la vista abierta con la nube (cada 6 s ya se refresca `data`)
+    setInterval(() => { if (rcUI.open && !rcUI.preview && isAdmin()) { const a = document.activeElement; if (!(a && a.id === 'rcSearch')) rcRender(); } }, 6500);
+  }
+
+  function csvEscape(v) {
+    const s = String(v === undefined || v === null ? '' : v);
+    if (s.includes(',') || s.includes('"') || s.includes('\n')) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function exportToExcel() {
+    const lines = [];
+    lines.push('Fondo del Salón - Primero de Primaria');
+    lines.push('');
+    lines.push('PAGOS DE ALUMNOS');
+    lines.push(['Alumno', 'Mes', 'Monto pagado'].map(csvEscape).join(','));
+    data.students.forEach(s => {
+      const months = data.payments[s.id] || {};
+      Object.keys(months).sort().forEach(mk => lines.push([s.name, mk, months[mk]].map(csvEscape).join(',')));
+    });
+    lines.push('');
+    lines.push('COOPERACIÓN DE PAPELERÍA (pago único)');
+    lines.push(['Alumno', 'Pagó', 'Monto'].map(csvEscape).join(','));
+    data.students.forEach(s => {
+      const amt = data.papeleria.paid[s.id];
+      lines.push([s.name, amt !== undefined ? 'Sí' : 'No', amt !== undefined ? amt : ''].map(csvEscape).join(','));
+    });
+    lines.push('');
+    lines.push('COOPERACIÓN DE POSADA (pago único)');
+    lines.push(['Alumno', 'Pagó', 'Monto'].map(csvEscape).join(','));
+    data.students.forEach(s => {
+      const amt = data.posada.paid[s.id];
+      lines.push([s.name, amt !== undefined ? 'Sí' : 'No', amt !== undefined ? amt : ''].map(csvEscape).join(','));
+    });
+    lines.push('');
+    lines.push('GASTOS');
+    lines.push(['Fecha', 'Concepto', 'Categoría', 'Fondo', 'Monto'].map(csvEscape).join(','));
+    Object.values(data.expenses).sort((a,b) => (a.date||'').localeCompare(b.date||'')).forEach(e => {
+      lines.push([e.date || '', e.desc, e.category || 'Otro', fundLabel(expenseFund(e)), e.amount].map(csvEscape).join(','));
+    });
+    lines.push('');
+    const fTotals = fundTotals();
+    lines.push('RESUMEN POR FONDO');
+    lines.push(['Recibido fondo mensual', fTotals.monthlyIncome].map(csvEscape).join(','));
+    lines.push(['Gastado fondo mensual', fTotals.monthlyExpense].map(csvEscape).join(','));
+    lines.push(['Saldo fondo mensual', fTotals.monthlyBalance].map(csvEscape).join(','));
+    lines.push(['Recibido fondo papelería', fTotals.papeleriaIncome].map(csvEscape).join(','));
+    lines.push(['Gastado fondo papelería', fTotals.papeleriaExpense].map(csvEscape).join(','));
+    lines.push(['Saldo fondo papelería', fTotals.papeleriaBalance].map(csvEscape).join(','));
+    lines.push(['Recibido fondo posada', fTotals.posadaIncome].map(csvEscape).join(','));
+    lines.push(['Gastado fondo posada', fTotals.posadaExpense].map(csvEscape).join(','));
+    lines.push(['Saldo fondo posada', fTotals.posadaBalance].map(csvEscape).join(','));
+    lines.push(['Saldo total combinado (sin posada)', fTotals.monthlyBalance + fTotals.papeleriaBalance].map(csvEscape).join(','));
+
+    const csv = '\uFEFF' + lines.join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'fondo_salon_' + new Date().toISOString().slice(0,10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function renderChart() {
+    const months = [];
+    const base = new Date(); base.setDate(1);
+    for (let i = 5; i >= 0; i--) months.push(new Date(base.getFullYear(), base.getMonth() - i, 1));
+    const stats = months.map(d => ({ d, ...totalsForMonth(monthKey(d)) }));
+    const max = Math.max(1, ...stats.map(s => Math.max(s.income, s.expense)));
+    const cols = stats.map(s => {
+      const incH = Math.max(3, Math.round((s.income / max) * 100));
+      const expH = Math.max(3, Math.round((s.expense / max) * 100));
+      return `<div class="fs-chart-col">
+        <div class="fs-chart-bars" style="height:100px;">
+          <div class="fs-chart-bar income" style="height:${incH}px;" title="Ingresos: ${fmtMoney(s.income)}"></div>
+          <div class="fs-chart-bar expense" style="height:${expH}px;" title="Gastos: ${fmtMoney(s.expense)}"></div>
+        </div>
+        <div class="fs-chart-label">${MESES[s.d.getMonth()].slice(0,3)}</div>
+      </div>`;
+    }).join('');
+    return `<div class="fs-chart">${cols}</div>
+      <div class="fs-chart-legend">
+        <span><span class="fs-legend-dot" style="background:#22B573;"></span>Ingresos</span>
+        <span><span class="fs-legend-dot" style="background:#F0506E;"></span>Gastos</span>
+      </div>`;
+  }
+
+  function isAdmin() { return currentRole === 'admin'; }
+
+  function renderGate() {
+    const showPasswordForm = renderGate._showPassword;
+    return `
+      <div class="fs-gate">
+        <div class="fs-gate-card">
+          <div class="fs-gate-icon">🔐</div>
+          <div class="fs-gate-title">Fondo del Salón</div>
+          <div class="fs-gate-sub">Primero de primaria · elige cómo quieres entrar</div>
+
+          ${showPasswordForm ? `
+            <div class="fs-gate-pass-form">
+              <label class="fs-gate-label">Contraseña de administrador</label>
+              <input type="password" id="gatePasswordInput" placeholder="Contraseña" autofocus>
+              ${loginError ? `<div class="fs-gate-error">${escapeHtml(loginError)}</div>` : ''}
+              <button class="fs-add-btn" id="gatePasswordSubmit">Entrar como administrador</button>
+              <button class="fs-gate-back" id="gateBack">‹ Volver</button>
+            </div>
+          ` : `
+            <button class="fs-gate-btn admin" id="gateAdminBtn">
+              <span class="ic">🔑</span>
+              <span><strong>Administrador</strong><br><span class="sub">Puede editar todo</span></span>
+            </button>
+            <button class="fs-gate-btn user" id="gateUserBtn">
+              <span class="ic">👁</span>
+              <span><strong>Modo consulta</strong><br><span class="sub">Solo puede ver la información</span></span>
+            </button>
+          `}
+        </div>
+      </div>`;
+  }
+
+  function attachGateHandlers() {
+    const adminBtn = document.getElementById('gateAdminBtn');
+    if (adminBtn) adminBtn.onclick = () => { renderGate._showPassword = true; loginError = ''; render(); };
+    const userBtn = document.getElementById('gateUserBtn');
+    if (userBtn) userBtn.onclick = () => { currentRole = 'usuario'; render(); };
+    const backBtn = document.getElementById('gateBack');
+    if (backBtn) backBtn.onclick = () => { renderGate._showPassword = false; loginError = ''; render(); };
+    const submitBtn = document.getElementById('gatePasswordSubmit');
+    const pwInput = document.getElementById('gatePasswordInput');
+    const trySubmit = () => {
+      const val = pwInput.value;
+      if (val === data.adminPassword) {
+        currentRole = 'admin';
+        renderGate._showPassword = false;
+        loginError = '';
+        render();
+      } else {
+        loginError = 'Contraseña incorrecta.';
+        render();
+      }
+    };
+    if (submitBtn) submitBtn.onclick = trySubmit;
+    if (pwInput) pwInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') trySubmit(); });
+  }
+
+  function render() {
+    if (!currentRole) {
+      root.innerHTML = renderGate();
+      attachGateHandlers();
+      return;
+    }
+
+    const mKey = monthKey(currentMonth);
+    const monthTotals = totalsForMonth(mKey);
+    const fTotals = fundTotals();
+    const papTotals = papeleriaTotals();
+    const posTotals = posadaTotals();
+    const combinedBalance = fTotals.monthlyBalance + fTotals.papeleriaBalance; // la posada va aparte
+
+    const headerHtml = `
+      <div class="fs-header">
+        <div class="fs-header-top">
+          <div>
+            <div class="fs-app-title">Fondo del Salón</div>
+            <div class="fs-app-sub">Primero de primaria</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="fs-role-badge">${isAdmin() ? '🔑 Admin' : '👁 Consulta'}</span>
+            <button class="fs-icon-btn" id="exportBtnTop" title="Exportar a Excel">⬇</button>
+            <button class="fs-icon-btn" id="logoutBtn" title="Cambiar de rol">↩</button>
+          </div>
+        </div>
+        <div class="fs-balance-label">Saldo total combinado</div>
+        <div class="fs-balance-value">${fmtMoney(combinedBalance)}</div>
+        <div class="fs-split">
+          <div class="fs-split-item gastos"><span>Gastos (${monthLabel(currentMonth)})</span><strong>${fmtMoney(monthTotals.expense)}</strong></div>
+          <div class="fs-split-item ingresos"><span>Ingresos (${monthLabel(currentMonth)})</span><strong>${fmtMoney(monthTotals.income)}</strong></div>
+        </div>
+      </div>`;
+
+    let tabHtml = '';
+    if (currentTab === 'resumen') tabHtml = renderResumenTab(monthTotals, fTotals, papTotals);
+    else if (currentTab === 'alumnos') tabHtml = renderAlumnosTab(mKey);
+    else if (currentTab === 'papeleria') tabHtml = renderPapeleriaTab(papTotals);
+    else if (currentTab === 'posada') tabHtml = renderPosadaTab(posTotals);
+    else if (currentTab === 'gastos') tabHtml = renderGastosTab();
+
+    const navHtml = `
+      <div class="fs-bottomnav">
+        <button class="fs-nav-btn ${currentTab==='resumen'?'active':''}" data-tab="resumen"><span class="ic">🏠</span><span class="lb">Resumen</span></button>
+        <button class="fs-nav-btn ${currentTab==='alumnos'?'active':''}" data-tab="alumnos"><span class="ic">🧒</span><span class="lb">Alumnos</span></button>
+        <button class="fs-nav-btn ${currentTab==='papeleria'?'active':''}" data-tab="papeleria"><span class="ic">🎒</span><span class="lb">Papelería</span></button>
+        <button class="fs-nav-btn ${currentTab==='posada'?'active':''}" data-tab="posada"><span class="ic">🎄</span><span class="lb">Posada</span></button>
+        <button class="fs-nav-btn ${currentTab==='gastos'?'active':''}" data-tab="gastos"><span class="ic">💸</span><span class="lb">Gastos</span></button>
+      </div>`;
+
+    root.innerHTML = `
+      <div class="fs-app">
+        ${headerHtml}
+        <div class="fs-content">${tabHtml}</div>
+        ${navHtml}
+      </div>
+      ${renderEditStudentModal()}
+      ${renderHistoryModal()}
+      ${renderPhotoModal()}
+    `;
+
+    attachHandlers(mKey);
+  }
+
+  function renderResumenTab(monthTotals, fTotals, papTotals) {
+    const total = monthTotals.income + monthTotals.expense;
+    const expensePct = total > 0 ? Math.round((monthTotals.expense / total) * 100) : 0;
+    const donutBg = `conic-gradient(#F0506E 0% ${expensePct}%, #22B573 ${expensePct}% 100%)`;
+
+    const monthlyPct = fTotals.monthlyIncome > 0 ? Math.max(0, Math.min(100, Math.round((fTotals.monthlyBalance / fTotals.monthlyIncome) * 100))) : 0;
+    const posPct = fTotals.posadaIncome > 0 ? Math.max(0, Math.min(100, Math.round((fTotals.posadaBalance / fTotals.posadaIncome) * 100))) : 0;
+    const papPct = fTotals.papeleriaIncome > 0 ? Math.max(0, Math.min(100, Math.round((fTotals.papeleriaBalance / fTotals.papeleriaIncome) * 100))) : 0;
+
+    return `
+      <div class="fs-card">
+        <div class="fs-card-title">📊 Este mes</div>
+        <div class="fs-donut-wrap">
+          <div class="fs-donut" style="background:${donutBg};">
+            <div class="fs-donut-center"><span class="n">${fmtMoney(monthTotals.expense)}</span><span class="l">gastado</span></div>
+          </div>
+          <div class="fs-donut-legend">
+            <div class="fs-legend-row"><span class="fs-legend-dot" style="background:#F0506E;"></span>Gastos<strong>${fmtMoney(monthTotals.expense)}</strong></div>
+            <div class="fs-legend-row"><span class="fs-legend-dot" style="background:#22B573;"></span>Ingresos<strong>${fmtMoney(monthTotals.income)}</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-title">💰 Tus fondos</div>
+        <div class="fs-stat-row">
+          <div class="fs-crayon" style="background:#DCEEFD;">💵</div>
+          <div class="fs-stat-text">
+            <div class="fs-stat-label">Fondo mensual</div>
+            <div class="fs-stat-value">${fmtMoney(fTotals.monthlyBalance)}</div>
+            <div class="fs-stat-bar"><div class="fs-stat-bar-fill" style="width:${monthlyPct}%; background:#3B9EF5;"></div></div>
+            <div class="fs-stat-breakdown">
+              <span>Recibido: <b style="color:#22B573;">${fmtMoney(fTotals.monthlyIncome)}</b></span>
+              <span>Gastado: <b style="color:#F0506E;">${fmtMoney(fTotals.monthlyExpense)}</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="fs-stat-row">
+          <div class="fs-crayon" style="background:#EDE4FD;">🎒</div>
+          <div class="fs-stat-text">
+            <div class="fs-stat-label">Fondo papelería</div>
+            <div class="fs-stat-value">${fmtMoney(fTotals.papeleriaBalance)}</div>
+            <div class="fs-stat-bar"><div class="fs-stat-bar-fill" style="width:${papPct}%; background:#8B5CF6;"></div></div>
+            <div class="fs-stat-breakdown">
+              <span>Recibido: <b style="color:#22B573;">${fmtMoney(fTotals.papeleriaIncome)}</b></span>
+              <span>Gastado: <b style="color:#F0506E;">${fmtMoney(fTotals.papeleriaExpense)}</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-title">🎄 Fondo aparte: Posada</div>
+        <div class="fs-stat-row">
+          <div class="fs-crayon" style="background:#FFE9D2;">🎄</div>
+          <div class="fs-stat-text">
+            <div class="fs-stat-label">Fondo posada</div>
+            <div class="fs-stat-value">${fmtMoney(fTotals.posadaBalance)}</div>
+            <div class="fs-stat-bar"><div class="fs-stat-bar-fill" style="width:${posPct}%; background:#F59E3B;"></div></div>
+            <div class="fs-stat-breakdown">
+              <span>Recibido: <b style="color:#22B573;">${fmtMoney(fTotals.posadaIncome)}</b></span>
+              <span>Gastado: <b style="color:#F0506E;">${fmtMoney(fTotals.posadaExpense)}</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-title">📈 Historial mensual</div>
+        ${renderChart()}
+      </div>
+
+      ${isAdmin() ? rcSummaryCard() : ''}
+
+      ${isAdmin() ? `
+      <div class="fs-card">
+        <div class="fs-card-title">⚙️ Configuración</div>
+        <div class="fs-settings-row">
+          <label>Cuota mensual</label>
+          <input type="number" id="feeInput" value="${data.monthlyFee}" min="0" step="0.01">
+        </div>
+        <div class="fs-settings-row">
+          <label>Cuota papelería</label>
+          <input type="number" id="papFeeInput" value="${data.papeleria.fee}" min="0" step="0.01">
+        </div>
+        <div class="fs-settings-row">
+          <label>Cuota posada</label>
+          <input type="number" id="posFeeInput" value="${data.posada.fee}" min="0" step="0.01">
+        </div>
+        <div class="fs-settings-row">
+          <label>Contraseña admin</label>
+          <input type="password" id="adminPassInput" value="${escapeHtml(data.adminPassword)}">
+        </div>
+        <button class="fs-export-full" id="exportBtn">⬇ Exportar a Excel</button>
+      </div>
+      ` : `
+      <div class="fs-card">
+        <div class="fs-card-title">⚙️ Configuración</div>
+        <div class="fs-settings-row"><label>Cuota mensual</label><strong>${fmtMoney(data.monthlyFee)}</strong></div>
+        <div class="fs-settings-row"><label>Cuota papelería</label><strong>${fmtMoney(data.papeleria.fee)}</strong></div>
+        <div class="fs-settings-row"><label>Cuota posada</label><strong>${fmtMoney(data.posada.fee)}</strong></div>
+        <button class="fs-export-full" id="exportBtn">⬇ Exportar a Excel</button>
+      </div>
+      `}
+
+      <div class="fs-footnote">${syncStatus === 'offline' ? '⚠️ Sin conexión: viendo la última copia guardada en este dispositivo.' : '☁️ Sincronizado — todos los dispositivos ven la misma información.'}</div>
+    `;
+  }
+
+  function renderAlumnosTab(mKey) {
+    const totalStudents = data.students.length;
+    let paidCount = 0;
+    const enriched = data.students.map(s => {
+      const paidAmt = (data.payments[s.id] && data.payments[s.id][mKey]) || '';
+      const isPaid = paidAmt !== '' && paidAmt !== undefined && paidAmt !== null;
+      if (isPaid) paidCount++;
+      return { s, paidAmt, isPaid };
+    });
+    const searchLower = alumnosSearch.trim().toLowerCase();
+    const filtered = enriched.filter(({ s, isPaid }) => {
+      if (searchLower && !s.name.toLowerCase().includes(searchLower)) return false;
+      if (alumnosStatusFilter === 'paid' && !isPaid) return false;
+      if (alumnosStatusFilter === 'pending' && isPaid) return false;
+      return true;
+    });
+
+    let rows = '';
+    if (totalStudents === 0) {
+      rows = '<div class="fs-empty-msg">Aún no agregas alumnos.</div>';
+    } else if (filtered.length === 0) {
+      rows = '<div class="fs-empty-msg">Ningún alumno coincide con el filtro.</div>';
+    } else {
+      filtered.forEach(({ s, paidAmt, isPaid }) => {
+        const color = avatarColor(s.id);
+        const admin = isAdmin();
+        rows += `
+          <div class="fs-list-row">
+            <div class="fs-avatar" style="background:${color};">${initials(s.name)}</div>
+            <div class="fs-row-main">
+              <button class="fs-row-name" data-history="${s.id}">${escapeHtml(s.name)}</button>
+              <div class="fs-row-sub">${isPaid ? 'Pagó este mes' : 'Pendiente'}${rcRowLink(s.id, 'mensualidad', mKey, isPaid)}</div>
+            </div>
+            ${admin ? `
+              <input type="number" class="fs-row-amt" data-amount="${s.id}" value="${isPaid ? paidAmt : ''}" placeholder="${data.monthlyFee}" ${isPaid ? '' : 'disabled'} min="0" step="0.01">
+              <span class="fs-toggle ${isPaid ? 'paid' : ''}" style="${isPaid ? 'background:#22B573;' : ''}" data-toggle="${s.id}">${isPaid ? '✓' : ''}</span>
+              <button class="fs-edit-btn" data-edit-student="${s.id}" title="Editar nombre">✏️</button>
+              <button class="fs-del-x" data-del-student="${s.id}" title="Eliminar">✕</button>
+            ` : `
+              <div style="font-weight:700; font-size:13.5px; min-width:60px; text-align:right;">${isPaid ? fmtMoney(paidAmt) : '—'}</div>
+              <span class="fs-toggle ${isPaid ? 'paid' : ''}" style="${isPaid ? 'background:#22B573;' : ''} cursor:default;">${isPaid ? '✓' : ''}</span>
+            `}
+          </div>`;
+      });
+    }
+    return `
+      <div class="fs-card">
+        <div class="fs-month-nav">
+          <button id="prevMonth">‹</button>
+          <span class="fs-month-label">${monthLabel(currentMonth)}</span>
+          <button id="nextMonth">›</button>
+        </div>
+        ${totalStudents > 0 ? `
+        <div class="fs-filter-bar">
+          <input type="text" id="alumnosSearchInput" placeholder="Buscar alumno…" value="${escapeHtml(alumnosSearch)}">
+          <select id="alumnosStatusSelect">
+            <option value="all" ${alumnosStatusFilter === 'all' ? 'selected' : ''}>Todos</option>
+            <option value="paid" ${alumnosStatusFilter === 'paid' ? 'selected' : ''}>Pagaron</option>
+            <option value="pending" ${alumnosStatusFilter === 'pending' ? 'selected' : ''}>Pendientes</option>
+          </select>
+        </div>
+        <div class="fs-filter-summary">Pagaron: <b style="color:#22B573;">${paidCount}</b> · Pendientes: <b style="color:#F0506E;">${totalStudents - paidCount}</b> de ${totalStudents}</div>
+        ` : ''}
+        ${rows}
+        ${isAdmin() ? `
+        <div class="fs-add-form">
+          <input type="text" id="newStudentName" placeholder="Nombre del alumno">
+          <button class="fs-add-btn" id="addStudentBtn">Agregar alumno</button>
+        </div>
+        ` : ''}
+      </div>`;
+  }
+
+  function renderPapeleriaTab(papTotals) {
+    const totalStudents = data.students.length;
+    const enriched = data.students.map(s => {
+      const paidAmt = data.papeleria.paid[s.id];
+      const isPaid = paidAmt !== undefined && paidAmt !== null;
+      return { s, paidAmt, isPaid };
+    });
+    const searchLower = papeleriaSearch.trim().toLowerCase();
+    const filtered = enriched.filter(({ s, isPaid }) => {
+      if (searchLower && !s.name.toLowerCase().includes(searchLower)) return false;
+      if (papeleriaStatusFilter === 'paid' && !isPaid) return false;
+      if (papeleriaStatusFilter === 'pending' && isPaid) return false;
+      return true;
+    });
+
+    let rows = '';
+    if (totalStudents === 0) {
+      rows = '<div class="fs-empty-msg">Agrega alumnos para registrar su cooperación.</div>';
+    } else if (filtered.length === 0) {
+      rows = '<div class="fs-empty-msg">Ningún alumno coincide con el filtro.</div>';
+    } else {
+      filtered.forEach(({ s, paidAmt, isPaid }) => {
+        const color = avatarColor(s.id);
+        const admin = isAdmin();
+        rows += `
+          <div class="fs-list-row">
+            <div class="fs-avatar" style="background:${color};">${initials(s.name)}</div>
+            <div class="fs-row-main">
+              <button class="fs-row-name" data-history="${s.id}">${escapeHtml(s.name)}</button>
+              <div class="fs-row-sub">${isPaid ? 'Cooperó' : 'Pendiente'}${rcRowLink(s.id, 'papeleria', '', isPaid)}</div>
+            </div>
+            ${admin ? `
+              <input type="number" class="fs-row-amt" data-amount-pap="${s.id}" value="${isPaid ? paidAmt : ''}" placeholder="${data.papeleria.fee}" ${isPaid ? '' : 'disabled'} min="0" step="0.01">
+              <span class="fs-toggle ${isPaid ? 'paid' : ''}" style="${isPaid ? 'background:#8B5CF6;' : ''}" data-toggle-pap="${s.id}">${isPaid ? '✓' : ''}</span>
+            ` : `
+              <div style="font-weight:700; font-size:13.5px; min-width:60px; text-align:right;">${isPaid ? fmtMoney(paidAmt) : '—'}</div>
+              <span class="fs-toggle ${isPaid ? 'paid' : ''}" style="${isPaid ? 'background:#8B5CF6;' : ''} cursor:default;">${isPaid ? '✓' : ''}</span>
+            `}
+          </div>`;
+      });
+    }
+    const pct = totalStudents > 0 ? Math.round((papTotals.paidCount / totalStudents) * 100) : 0;
+    return `
+      <div class="fs-card">
+        <div class="fs-card-title">🎒 Cooperación de papelería <span class="fs-fund-pill papeleria">pago único</span></div>
+        <div class="fs-progress-summary">Recaudado: <strong>${fmtMoney(papTotals.collected)}</strong> de ${fmtMoney(papTotals.expected)} · ${papTotals.paidCount}/${totalStudents} alumnos</div>
+        <div class="fs-stat-bar" style="margin-bottom:14px;"><div class="fs-stat-bar-fill" style="width:${pct}%; background:#8B5CF6;"></div></div>
+        ${totalStudents > 0 ? `
+        <div class="fs-filter-bar">
+          <input type="text" id="papeleriaSearchInput" placeholder="Buscar alumno…" value="${escapeHtml(papeleriaSearch)}">
+          <select id="papeleriaStatusSelect">
+            <option value="all" ${papeleriaStatusFilter === 'all' ? 'selected' : ''}>Todos</option>
+            <option value="paid" ${papeleriaStatusFilter === 'paid' ? 'selected' : ''}>Cooperaron</option>
+            <option value="pending" ${papeleriaStatusFilter === 'pending' ? 'selected' : ''}>Pendientes</option>
+          </select>
+        </div>
+        ` : ''}
+        ${rows}
+      </div>`;
+  }
+
+  function renderPosadaTab(posTotals) {
+    const totalStudents = data.students.length;
+    const enriched = data.students.map(s => {
+      const paidAmt = data.posada.paid[s.id];
+      const isPaid = paidAmt !== undefined && paidAmt !== null;
+      return { s, paidAmt, isPaid };
+    });
+    const searchLower = posadaSearch.trim().toLowerCase();
+    const filtered = enriched.filter(({ s, isPaid }) => {
+      if (searchLower && !s.name.toLowerCase().includes(searchLower)) return false;
+      if (posadaStatusFilter === 'paid' && !isPaid) return false;
+      if (posadaStatusFilter === 'pending' && isPaid) return false;
+      return true;
+    });
+
+    let rows = '';
+    if (totalStudents === 0) {
+      rows = '<div class="fs-empty-msg">Agrega alumnos para registrar su cooperación.</div>';
+    } else if (filtered.length === 0) {
+      rows = '<div class="fs-empty-msg">Ningún alumno coincide con el filtro.</div>';
+    } else {
+      filtered.forEach(({ s, paidAmt, isPaid }) => {
+        const color = avatarColor(s.id);
+        const admin = isAdmin();
+        rows += `
+          <div class="fs-list-row">
+            <div class="fs-avatar" style="background:${color};">${initials(s.name)}</div>
+            <div class="fs-row-main">
+              <button class="fs-row-name" data-history="${s.id}">${escapeHtml(s.name)}</button>
+              <div class="fs-row-sub">${isPaid ? 'Cooperó' : 'Pendiente'}${rcRowLink(s.id, 'posada', '', isPaid)}</div>
+            </div>
+            ${admin ? `
+              <input type="number" class="fs-row-amt" data-amount-pos="${s.id}" value="${isPaid ? paidAmt : ''}" placeholder="${data.posada.fee}" ${isPaid ? '' : 'disabled'} min="0" step="0.01">
+              <span class="fs-toggle ${isPaid ? 'paid' : ''}" style="${isPaid ? 'background:#F59E3B;' : ''}" data-toggle-pos="${s.id}">${isPaid ? '✓' : ''}</span>
+            ` : `
+              <div style="font-weight:700; font-size:13.5px; min-width:60px; text-align:right;">${isPaid ? fmtMoney(paidAmt) : '—'}</div>
+              <span class="fs-toggle ${isPaid ? 'paid' : ''}" style="${isPaid ? 'background:#F59E3B;' : ''} cursor:default;">${isPaid ? '✓' : ''}</span>
+            `}
+          </div>`;
+      });
+    }
+    const pct = totalStudents > 0 ? Math.round((posTotals.paidCount / totalStudents) * 100) : 0;
+    return `
+      <div class="fs-card">
+        <div class="fs-card-title">🎄 Cooperación de posada <span class="fs-fund-pill posada">pago único</span></div>
+        <div class="fs-progress-summary">Recaudado: <strong>${fmtMoney(posTotals.collected)}</strong> de ${fmtMoney(posTotals.expected)} · ${posTotals.paidCount}/${totalStudents} alumnos</div>
+        <div class="fs-stat-bar" style="margin-bottom:14px;"><div class="fs-stat-bar-fill" style="width:${pct}%; background:#F59E3B;"></div></div>
+        ${totalStudents > 0 ? `
+        <div class="fs-filter-bar">
+          <input type="text" id="posadaSearchInput" placeholder="Buscar alumno…" value="${escapeHtml(posadaSearch)}">
+          <select id="posadaStatusSelect">
+            <option value="all" ${posadaStatusFilter === 'all' ? 'selected' : ''}>Todos</option>
+            <option value="paid" ${posadaStatusFilter === 'paid' ? 'selected' : ''}>Cooperaron</option>
+            <option value="pending" ${posadaStatusFilter === 'pending' ? 'selected' : ''}>Pendientes</option>
+          </select>
+        </div>
+        ` : ''}
+        ${rows}
+      </div>`;
+  }
+
+  function renderGastosTab() {
+    const allExpenses = Object.values(data.expenses).sort((a,b) => (b.date||'').localeCompare(a.date||''));
+    const searchLower = gastosSearch.trim().toLowerCase();
+    const filtered = allExpenses.filter(e => {
+      if (searchLower && !(e.desc || '').toLowerCase().includes(searchLower)) return false;
+      if (gastosCategoryFilter !== 'all' && (e.category || 'Otro') !== gastosCategoryFilter) return false;
+      if (gastosFundFilter !== 'all' && expenseFund(e) !== gastosFundFilter) return false;
+      return true;
+    });
+
+    let rows = '';
+    if (allExpenses.length === 0) {
+      rows = '<div class="fs-empty-msg">No hay gastos registrados todavía.</div>';
+    } else if (filtered.length === 0) {
+      rows = '<div class="fs-empty-msg">Ningún gasto coincide con el filtro.</div>';
+    } else {
+      filtered.forEach(e => {
+        const c = catMeta(e.category);
+        const fund = expenseFund(e);
+        rows += `
+          <div class="fs-list-row">
+            ${e.photo
+              ? `<img src="${e.photo}" class="fs-crayon fs-thumb" data-view-photo="${e.id}" style="object-fit:cover;" alt="Ticket">`
+              : `<div class="fs-crayon" style="background:${c.bg};">${c.icon}</div>`}
+            <div class="fs-row-main">
+              <div style="font-weight:600; font-size:13.8px;">${escapeHtml(e.desc)}</div>
+              <div class="fs-row-sub">${e.date || '—'} · <span class="fs-fund-pill ${fund}">${fundLabel(fund)}</span>${e.photo ? ' · <span data-view-photo="'+e.id+'" style="color:#4A55E8; font-weight:700; cursor:pointer;">📎 ver ticket</span>' : ''}</div>
+            </div>
+            <div style="font-weight:700; font-size:14px; color:#F0506E;">-${fmtMoney(e.amount)}</div>
+            ${isAdmin() ? `<button class="fs-del-x" data-del-expense="${e.id}" title="Eliminar">✕</button>` : ''}
+          </div>`;
+      });
+    }
+    const filteredTotal = filtered.reduce((a, e) => a + Number(e.amount), 0);
+    return `
+      <div class="fs-card">
+        <div class="fs-card-title">💸 Gastos</div>
+        ${allExpenses.length > 0 ? `
+        <div class="fs-filter-bar">
+          <input type="text" id="gastosSearchInput" placeholder="Buscar concepto…" value="${escapeHtml(gastosSearch)}">
+          <select id="gastosCategorySelect">
+            <option value="all" ${gastosCategoryFilter === 'all' ? 'selected' : ''}>Todas las categorías</option>
+            ${CATEGORIES.map(c => `<option value="${c}" ${gastosCategoryFilter === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+          <select id="gastosFundSelect">
+            <option value="all" ${gastosFundFilter === 'all' ? 'selected' : ''}>Todos los fondos</option>
+            <option value="monthly" ${gastosFundFilter === 'monthly' ? 'selected' : ''}>Fondo mensual</option>
+            <option value="papeleria" ${gastosFundFilter === 'papeleria' ? 'selected' : ''}>Fondo papelería</option>
+            <option value="posada" ${gastosFundFilter === 'posada' ? 'selected' : ''}>Fondo posada</option>
+          </select>
+        </div>
+        <div class="fs-filter-summary">${filtered.length} gasto${filtered.length === 1 ? '' : 's'} · Total: <b style="color:#F0506E;">${fmtMoney(filteredTotal)}</b></div>
+        ` : ''}
+        ${rows}
+        ${isAdmin() ? `
+        <div class="fs-add-form">
+          <input type="date" id="newExpenseDate" value="${new Date().toISOString().slice(0,10)}">
+          <input type="text" id="newExpenseDesc" placeholder="Concepto del gasto">
+          <select id="newExpenseCategory">${CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}</select>
+          <select id="newExpenseFund">
+            <option value="monthly">Fondo mensual</option>
+            <option value="papeleria">Fondo papelería</option>
+            <option value="posada">Fondo posada</option>
+          </select>
+          <input type="number" id="newExpenseAmount" placeholder="Monto" min="0" step="0.01">
+          <label class="fs-photo-label" for="newExpensePhoto">📷 Foto del ticket (opcional)</label>
+          <input type="file" id="newExpensePhoto" accept="image/*">
+          ${pendingPhoto === 'loading'
+            ? `<div class="fs-photo-status">Cargando foto…</div>`
+            : pendingPhoto
+              ? `<div class="fs-photo-status ok">✅ Foto lista <img src="${pendingPhoto}" class="fs-photo-preview"><button type="button" class="fs-photo-remove" id="removePendingPhoto">quitar</button></div>`
+              : ''}
+          <button class="fs-add-btn" id="addExpenseBtn">Agregar gasto</button>
+        </div>
+        ` : ''}
+      </div>`;
+  }
+
+  function renderEditStudentModal() {
+    if (!editStudentId || !isAdmin()) return '';
+    const s = data.students.find(st => st.id === editStudentId);
+    if (!s) return '';
+    return `
+      <div class="fs-modal-overlay" id="editStudentOverlay">
+        <div class="fs-modal">
+          <div class="fs-modal-head">
+            <div class="fs-modal-title">Editar alumno</div>
+            <button class="fs-modal-close" id="editStudentClose">✕</button>
+          </div>
+          <input type="text" id="editStudentName" class="fs-edit-input" value="${escapeHtml(s.name)}" placeholder="Nombre del alumno">
+          <button class="fs-add-btn" id="editStudentSave" style="margin-top:12px;">Guardar cambios</button>
+          <button class="fs-modal-delete" id="editStudentDelete">Eliminar alumno</button>
+        </div>
+      </div>`;
+  }
+
+  function saveEditedStudent() {
+    const input = document.getElementById('editStudentName');
+    const name = input ? input.value.trim() : '';
+    if (!name) { alert('El nombre no puede quedar vacío.'); return; }
+    const s = data.students.find(st => st.id === editStudentId);
+    if (s) { s.name = name; patchCloud({ students: data.students }); }
+    editStudentId = null;
+    render();
+  }
+
+  function deleteStudent(sid) {
+    const st = data.students.find(x => x.id === sid);
+    if (!confirm('¿Eliminar a ' + (st ? st.name : 'este alumno') + ' y todo su historial de pagos?')) return false;
+    rcCancelStudent(sid);
+    data.students = data.students.filter(x => x.id !== sid);
+    delete data.payments[sid];
+    delete data.papeleria.paid[sid];
+    delete data.posada.paid[sid];
+    patchCloud({ students: data.students, ['payments/' + sid]: null, ['papeleria/paid/' + sid]: null, ['posada/paid/' + sid]: null });
+    return true;
+  }
+
+  function renderHistoryModal() {
+    if (!historyStudentId) return '';
+    const s = data.students.find(st => st.id === historyStudentId);
+    if (!s) return '';
+    const months = data.payments[s.id] || {};
+    const sortedKeys = Object.keys(months).sort();
+    let rowsHtml = '';
+    let totalMonthly = 0;
+    if (sortedKeys.length === 0) {
+      rowsHtml = `<div class="fs-hist-row"><span>Mensualidades</span><span style="color:#8A8FA3;">Sin pagos</span></div>`;
+    } else {
+      sortedKeys.forEach(mk => {
+        const [y, m] = mk.split('-');
+        const d = new Date(Number(y), Number(m) - 1, 1);
+        totalMonthly += Number(months[mk]);
+        rowsHtml += `<div class="fs-hist-row"><span>${MESES[d.getMonth()]} ${y}</span><span>${fmtMoney(months[mk])}</span></div>`;
+      });
+    }
+    const papAmt = data.papeleria.paid[s.id];
+    const papPaid = papAmt !== undefined && papAmt !== null;
+    const posAmt = data.posada.paid[s.id];
+    const posPaid = posAmt !== undefined && posAmt !== null;
+    const total = totalMonthly + (papPaid ? Number(papAmt) : 0) + (posPaid ? Number(posAmt) : 0);
+    return `
+      <div class="fs-modal-overlay" id="historyOverlay">
+        <div class="fs-modal">
+          <div class="fs-modal-head">
+            <div>
+              <div class="fs-modal-title">Historial de pagos</div>
+              <div class="fs-modal-sub">${escapeHtml(s.name)}</div>
+            </div>
+            <button class="fs-modal-close" id="historyClose">✕</button>
+          </div>
+          <div class="fs-hist-section-label">Mensualidades</div>
+          ${rowsHtml}
+          <div class="fs-hist-section-label">Pago único</div>
+          <div class="fs-hist-row"><span>Cooperación de papelería</span><span>${papPaid ? fmtMoney(papAmt) : 'Pendiente'}</span></div>
+          <div class="fs-hist-row"><span>Cooperación de posada</span><span>${posPaid ? fmtMoney(posAmt) : 'Pendiente'}</span></div>
+          <div class="fs-hist-total"><span>Total pagado</span><span>${fmtMoney(total)}</span></div>
+        </div>
+      </div>`;
+  }
+
+  function renderPhotoModal() {
+    if (!photoViewerId) return '';
+    const e = data.expenses[photoViewerId];
+    if (!e || !e.photo) return '';
+    return `
+      <div class="fs-photo-overlay" id="photoOverlay">
+        <button class="fs-photo-close" id="photoClose">✕</button>
+        <img src="${e.photo}" alt="Ticket de ${escapeHtml(e.desc)}">
+      </div>`;
+  }
+
+  function reRenderKeepingFocus() {
+    const active = document.activeElement;
+    const id = active && active.id;
+    const selStart = (active && typeof active.selectionStart === 'number') ? active.selectionStart : null;
+    const selEnd = (active && typeof active.selectionEnd === 'number') ? active.selectionEnd : null;
+    render();
+    if (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.focus();
+        if (selStart !== null && el.setSelectionRange) {
+          try { el.setSelectionRange(selStart, selEnd); } catch (e) {}
+        }
+      }
+    }
+  }
+
+  function attachHandlers(mKey) {
+    root.querySelectorAll('[data-tab]').forEach(el => {
+      el.onclick = () => { currentTab = el.getAttribute('data-tab'); render(); };
+    });
+
+    const alumnosSearchInput = document.getElementById('alumnosSearchInput');
+    if (alumnosSearchInput) alumnosSearchInput.oninput = (e) => { alumnosSearch = e.target.value; reRenderKeepingFocus(); };
+    const alumnosStatusSelect = document.getElementById('alumnosStatusSelect');
+    if (alumnosStatusSelect) alumnosStatusSelect.onchange = (e) => { alumnosStatusFilter = e.target.value; render(); };
+
+    const posadaSearchInput = document.getElementById('posadaSearchInput');
+    if (posadaSearchInput) posadaSearchInput.oninput = (e) => { posadaSearch = e.target.value; reRenderKeepingFocus(); };
+    const posadaStatusSelect = document.getElementById('posadaStatusSelect');
+    if (posadaStatusSelect) posadaStatusSelect.onchange = (e) => { posadaStatusFilter = e.target.value; render(); };
+
+    const papeleriaSearchInput = document.getElementById('papeleriaSearchInput');
+    if (papeleriaSearchInput) papeleriaSearchInput.oninput = (e) => { papeleriaSearch = e.target.value; reRenderKeepingFocus(); };
+    const papeleriaStatusSelect = document.getElementById('papeleriaStatusSelect');
+    if (papeleriaStatusSelect) papeleriaStatusSelect.onchange = (e) => { papeleriaStatusFilter = e.target.value; render(); };
+
+    const gastosSearchInput = document.getElementById('gastosSearchInput');
+    if (gastosSearchInput) gastosSearchInput.oninput = (e) => { gastosSearch = e.target.value; reRenderKeepingFocus(); };
+    const gastosCategorySelect = document.getElementById('gastosCategorySelect');
+    if (gastosCategorySelect) gastosCategorySelect.onchange = (e) => { gastosCategoryFilter = e.target.value; render(); };
+    const gastosFundSelect = document.getElementById('gastosFundSelect');
+    if (gastosFundSelect) gastosFundSelect.onchange = (e) => { gastosFundFilter = e.target.value; render(); };
+
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) logoutBtn.onclick = () => {
+      currentRole = null;
+      renderGate._showPassword = false;
+      loginError = '';
+      currentTab = 'resumen';
+      render();
+    };
+
+    const feeInput = document.getElementById('feeInput');
+    if (feeInput) feeInput.onchange = (e) => {
+      const v = parseFloat(e.target.value);
+      data.monthlyFee = isNaN(v) ? 0 : v;
+      patchCloud({ monthlyFee: data.monthlyFee }); render();
+    };
+    const papFeeInput = document.getElementById('papFeeInput');
+    if (papFeeInput) papFeeInput.onchange = (e) => {
+      const v = parseFloat(e.target.value);
+      data.papeleria.fee = isNaN(v) ? 0 : v;
+      patchCloud({ 'papeleria/fee': data.papeleria.fee }); render();
+    };
+    const posFeeInput = document.getElementById('posFeeInput');
+    if (posFeeInput) posFeeInput.onchange = (e) => {
+      const v = parseFloat(e.target.value);
+      data.posada.fee = isNaN(v) ? 0 : v;
+      patchCloud({ 'posada/fee': data.posada.fee }); render();
+    };
+    const adminPassInput = document.getElementById('adminPassInput');
+    if (adminPassInput) adminPassInput.onchange = (e) => {
+      const v = e.target.value.trim();
+      if (v) { data.adminPassword = v; patchCloud({ adminPassword: v }); }
+    };
+
+    const exportBtn = document.getElementById('exportBtn');
+    if (exportBtn) exportBtn.onclick = exportToExcel;
+    const exportBtnTop = document.getElementById('exportBtnTop');
+    if (exportBtnTop) exportBtnTop.onclick = exportToExcel;
+
+    const prevBtn = document.getElementById('prevMonth');
+    if (prevBtn) prevBtn.onclick = () => { currentMonth.setMonth(currentMonth.getMonth() - 1); render(); };
+    const nextBtn = document.getElementById('nextMonth');
+    if (nextBtn) nextBtn.onclick = () => { currentMonth.setMonth(currentMonth.getMonth() + 1); render(); };
+
+    const addStudentBtn = document.getElementById('addStudentBtn');
+    if (addStudentBtn) addStudentBtn.onclick = addStudent;
+    const newStudentName = document.getElementById('newStudentName');
+    if (newStudentName) newStudentName.addEventListener('keydown', (e) => { if (e.key === 'Enter') addStudent(); });
+
+    const addExpenseBtn = document.getElementById('addExpenseBtn');
+    if (addExpenseBtn) addExpenseBtn.onclick = addExpense;
+
+    function snapshotExpenseForm() {
+      const g = (id) => { const el = document.getElementById(id); return el ? el.value : undefined; };
+      return { date: g('newExpenseDate'), desc: g('newExpenseDesc'), category: g('newExpenseCategory'), fund: g('newExpenseFund'), amount: g('newExpenseAmount') };
+    }
+    function restoreExpenseForm(snap) {
+      if (!snap) return;
+      const s = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
+      s('newExpenseDate', snap.date); s('newExpenseDesc', snap.desc); s('newExpenseCategory', snap.category);
+      s('newExpenseFund', snap.fund); s('newExpenseAmount', snap.amount);
+    }
+
+    const photoInputEl = document.getElementById('newExpensePhoto');
+    if (photoInputEl) photoInputEl.onchange = async () => {
+      const file = photoInputEl.files && photoInputEl.files[0];
+      if (!file) return;
+      let snap = snapshotExpenseForm();
+      pendingPhoto = 'loading';
+      render();
+      restoreExpenseForm(snap);
+      try {
+        snap = snapshotExpenseForm(); // por si escribió algo mientras se procesaba
+        pendingPhoto = await resizeImageFile(file);
+      } catch (err) {
+        console.error('No se pudo procesar la foto del ticket', err);
+        alert('No se pudo procesar esa foto. Intenta con otra.');
+        pendingPhoto = null;
+      }
+      render();
+      restoreExpenseForm(snap);
+    };
+    const removePendingBtn = document.getElementById('removePendingPhoto');
+    if (removePendingBtn) removePendingBtn.onclick = () => {
+      const snap = snapshotExpenseForm();
+      pendingPhoto = null;
+      render();
+      restoreExpenseForm(snap);
+    };
+
+    root.querySelectorAll('[data-toggle]').forEach(el => {
+      el.onclick = () => {
+        const sid = el.getAttribute('data-toggle');
+        if (!data.payments[sid]) data.payments[sid] = {};
+        const path = 'payments/' + sid + '/' + mKey;
+        if (data.payments[sid][mKey]) {
+          delete data.payments[sid][mKey];
+          patchCloud({ [path]: null });
+        } else {
+          data.payments[sid][mKey] = data.monthlyFee;
+          patchCloud({ [path]: data.monthlyFee });
+        }
+        render();
+        rcRequest(sid, 'mensualidad', mKey, true);
+      };
+    });
+    root.querySelectorAll('[data-amount]').forEach(el => {
+      el.onchange = () => {
+        const sid = el.getAttribute('data-amount');
+        const v = parseFloat(el.value);
+        if (!data.payments[sid]) data.payments[sid] = {};
+        if (!isNaN(v)) {
+          data.payments[sid][mKey] = v;
+          patchCloud({ ['payments/' + sid + '/' + mKey]: v });
+          rcRequest(sid, 'mensualidad', mKey, false);
+        }
+      };
+    });
+    root.querySelectorAll('[data-toggle-pap]').forEach(el => {
+      el.onclick = () => {
+        const sid = el.getAttribute('data-toggle-pap');
+        const path = 'papeleria/paid/' + sid;
+        if (data.papeleria.paid[sid] !== undefined) {
+          delete data.papeleria.paid[sid];
+          patchCloud({ [path]: null });
+        } else {
+          data.papeleria.paid[sid] = data.papeleria.fee;
+          patchCloud({ [path]: data.papeleria.fee });
+        }
+        render();
+        rcRequest(sid, 'papeleria', '', true);
+      };
+    });
+    root.querySelectorAll('[data-amount-pap]').forEach(el => {
+      el.onchange = () => {
+        const sid = el.getAttribute('data-amount-pap');
+        const v = parseFloat(el.value);
+        if (!isNaN(v)) {
+          data.papeleria.paid[sid] = v;
+          patchCloud({ ['papeleria/paid/' + sid]: v });
+          rcRequest(sid, 'papeleria', '', false);
+        }
+      };
+    });
+    root.querySelectorAll('[data-toggle-pos]').forEach(el => {
+      el.onclick = () => {
+        const sid = el.getAttribute('data-toggle-pos');
+        const path = 'posada/paid/' + sid;
+        if (data.posada.paid[sid] !== undefined) {
+          delete data.posada.paid[sid];
+          patchCloud({ [path]: null });
+        } else {
+          data.posada.paid[sid] = data.posada.fee;
+          patchCloud({ [path]: data.posada.fee });
+        }
+        render();
+        rcRequest(sid, 'posada', '', true);
+      };
+    });
+    root.querySelectorAll('[data-amount-pos]').forEach(el => {
+      el.onchange = () => {
+        const sid = el.getAttribute('data-amount-pos');
+        const v = parseFloat(el.value);
+        if (!isNaN(v)) {
+          data.posada.paid[sid] = v;
+          patchCloud({ ['posada/paid/' + sid]: v });
+          rcRequest(sid, 'posada', '', false);
+        }
+      };
+    });
+    root.querySelectorAll('[data-del-student]').forEach(el => {
+      el.onclick = () => { if (deleteStudent(el.getAttribute('data-del-student'))) render(); };
+    });
+    root.querySelectorAll('[data-edit-student]').forEach(el => {
+      el.onclick = () => { editStudentId = el.getAttribute('data-edit-student'); render(); const i = document.getElementById('editStudentName'); if (i) i.focus(); };
+    });
+    const editOverlay = document.getElementById('editStudentOverlay');
+    if (editOverlay) {
+      editOverlay.addEventListener('click', (e) => { if (e.target === editOverlay) { editStudentId = null; render(); } });
+      document.getElementById('editStudentClose').onclick = () => { editStudentId = null; render(); };
+      document.getElementById('editStudentSave').onclick = saveEditedStudent;
+      document.getElementById('editStudentName').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveEditedStudent(); });
+      document.getElementById('editStudentDelete').onclick = () => { const sid = editStudentId; if (deleteStudent(sid)) { editStudentId = null; render(); } };
+    }
+    root.querySelectorAll('[data-del-expense]').forEach(el => {
+      el.onclick = () => {
+        const eid = el.getAttribute('data-del-expense');
+        delete data.expenses[eid];
+        patchCloud({ ['expenses/' + eid]: null });
+        render();
+      };
+    });
+    root.querySelectorAll('[data-history]').forEach(el => {
+      el.onclick = () => { historyStudentId = el.getAttribute('data-history'); render(); };
+    });
+    root.querySelectorAll('[data-view-photo]').forEach(el => {
+      el.onclick = () => { photoViewerId = el.getAttribute('data-view-photo'); render(); };
+    });
+
+    const overlay = document.getElementById('historyOverlay');
+    if (overlay) {
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) { historyStudentId = null; render(); } });
+      document.getElementById('historyClose').onclick = () => { historyStudentId = null; render(); };
+    }
+    const photoOverlay = document.getElementById('photoOverlay');
+    if (photoOverlay) {
+      photoOverlay.addEventListener('click', (e) => { if (e.target === photoOverlay) { photoViewerId = null; render(); } });
+      document.getElementById('photoClose').onclick = () => { photoViewerId = null; render(); };
+    }
+  }
+
+  function addStudent() {
+    const input = document.getElementById('newStudentName');
+    const name = input.value.trim();
+    if (!name) return;
+    data.students.push({ id: uid(), name });
+    input.value = '';
+    patchCloud({ students: data.students }); render();
+  }
+
+  function addExpense() {
+    const date = document.getElementById('newExpenseDate').value;
+    const desc = document.getElementById('newExpenseDesc').value.trim();
+    const category = document.getElementById('newExpenseCategory').value;
+    const fund = document.getElementById('newExpenseFund').value;
+    const amount = parseFloat(document.getElementById('newExpenseAmount').value);
+    if (!desc || isNaN(amount)) { alert('Escribe el concepto y el monto del gasto.'); return; }
+    if (pendingPhoto === 'loading') { alert('Espera un momento, la foto todavía se está procesando.'); return; }
+    const id = uid();
+    const expense = { id, date, desc, category, fund, amount };
+    if (pendingPhoto) expense.photo = pendingPhoto;
+
+    data.expenses[id] = expense;
+    pendingPhoto = null;
+    patchCloud({ ['expenses/' + id]: expense }); render();
+  }
+
+  rcInit();
+  loadData();
+})();
+</script>
+</body>
+</html>
